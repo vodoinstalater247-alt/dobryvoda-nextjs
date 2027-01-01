@@ -2,6 +2,8 @@ import { districts } from "@/lib/districts";
 import type { MetadataRoute } from "next";
 import { publishedArticles } from "@/lib/blog";
 
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://dobryvodar.sk";
 
