@@ -61,8 +61,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const d = findDistrict((await params).district);
-  const title = d ? "Vodoinštalatér " + d.name + " | Dobrý Vodár 24/7" : "Vodár v Bratislave a okolí | Dobrý Vodár";
-  const description = d ? d.topic + (d.topic.endsWith("?") ? " " : ". ") + "Vodár " + d.where + " pre opravy vody, montáž a čistenie odpadov. Pohotovosť 24/7 na " + company.phoneDisplay + "." : "Vodár pre 17 mestských častí Bratislavy aj pre Šamorín, Stupavu a Pezinok. Pozrite si ceny opráv, možnosti montáže a kontakt na vodoinštalatérsku pohotovosť.";
+  const title = d ? "Vodoinštalatér " + d.name + " – Vodár 24/7 | Dobrý Vodár" : "Vodár v Bratislave a okolí | Dobrý Vodár";
+  const description = d ? "Vodár " + d.where + " – " + rates[d.services[0]][0].toLowerCase() + " od " + rates[d.services[0]][1] + (d.services[0] === "water" ? " €/bm" : " €") + " bez materiálu. Pozrite si ceny a možnosti opravy. Havarijná služba 24/7 na " + company.phoneDisplay + "." : "Vodár pre 17 mestských častí Bratislavy aj pre Šamorín, Stupavu a Pezinok. Pozrite si ceny opráv, možnosti montáže a kontakt na vodoinštalatérsku pohotovosť.";
   const url = company.website + pathFor(d);
   return { title, description, alternates: { canonical: url },
     openGraph: { type: "website", title, description, url, locale: "sk_SK" } };
@@ -92,7 +92,31 @@ function Directory() {
   </div>;
 }
 
+const reviews = {
+  "1": [
+    "Bartolomej Proščák",
+    "Profesionálny prístup, dobrá cena a kvalitná práca. Vymenený celý sprchový kút, sprchový systém, termostatická batéria. Demontáž, montáž, odvoz, dovoz. Všetko v poriadku. Určite ak budeme potrebovať, opätovne sa obrátime na Dobrého vodára. Odporúčame."
+  ],
+  "3": [
+    "Viktor Bab",
+    "S inštalatérskymi službami som maximálne spokojný. Prerábal mi radiátory a práca bola urobená rýchlo, kvalitne a za veľmi rozumnú cenu. Oceňujem profesionálny prístup, spoľahlivosť a detailné spracovanie. Určite odporúčam každému, kto hľadá kvalitného inštalatéra."
+  ],
+  "4": [
+    "Yaroslava Svitlyk",
+    "Som veľmi spokojná so službami. Prišiel rýchlo, všetko profesionálne vysvetlil a problém vyriešil za chvíľu. Určite odporúčam."
+  ],
+  "5": [
+    "Miroslava Š.",
+    "Mali sme dlhodobý problém – vlhla nám stena. Nevedeli sme prísť na to, z čoho to je, tak sme zavolali pána. Do 30 minút bola príčina nájdená a problém vyriešený, a hlavne za adekvátnu cenu. Klobúk dole."
+  ],
+  "6": [
+    "Richard Tekel",
+    "Spokojnosť. Rýchla reakcia, mal som šťastie na skorý termín a havária v stúpačke bola vyriešená bez problémov. Veľmi dobrý prístup."
+  ]
+} as const;
+
 function Details({ d }: { d: District }) {
+  const [author, quote] = reviews[d.review];
   const services = Array.from(new Set([...d.services, ...basic]));
   const schema = {
     "@context": "https://schema.org", "@type":"Service", name:"Vodoinštalatér " + d.name,
@@ -102,6 +126,13 @@ function Details({ d }: { d: District }) {
   };
   return <div className="mx-auto max-w-6xl px-5 py-10 md:py-14">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
+    <section className="mb-10 flex flex-wrap items-center justify-between gap-5 rounded-2xl bg-primary p-6 text-white md:p-8">
+      <div className="max-w-2xl">
+        <h2 className="flex items-center gap-3 text-xl font-bold md:text-2xl"><Clock3 className="shrink-0"/>Havarijná služba 24/7 {d.where}</h2>
+        <p className="mt-2 leading-7">Pri úniku vody volajte priamo. Uveďte adresu, miesto úniku a či voda stále tečie. Dostupnosť a cenu výjazdu si dohodneme telefonicky.</p>
+      </div>
+      <a href={"tel:"+company.phone} className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-lg font-bold text-primary hover:underline"><Phone size={20}/>{company.phoneDisplay}</a>
+    </section>
     <div className="grid items-start gap-8 lg:grid-cols-[1.25fr_1fr]">
       <section>
         <h2 className="text-2xl font-bold md:text-3xl">Služby a ceny práce</h2>
@@ -115,17 +146,49 @@ function Details({ d }: { d: District }) {
       </section>
       <aside className="space-y-5">
         <section className="rounded-2xl border bg-card p-6 shadow-sm">
-          <div className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-primary"><Wrench size={17}/>Rada pre vás</div>
+          <div className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-primary"><Wrench size={17}/>Vodár {d.where}</div>
           <h2 className="text-2xl font-bold">{d.topic}</h2>
           <p className="my-4 leading-7">{d.intro}</p><p className="leading-7">{d.tip}</p>
           <a className="mt-5 flex items-start gap-3 border-t pt-4 font-semibold text-primary hover:underline" href={d.article}><BookOpen className="mt-1 shrink-0" size={18}/>{d.articleTitle}</a>
         </section>
         <section className="rounded-2xl bg-accent p-6">
-          <h2 className="text-xl font-bold">Pred objednaním</h2>
-          {[[d.question,d.answer],["Koľko stojí havarijný zásah?", "Havarijná oprava úniku vody stojí od 80 € za prácu bez materiálu. Urgentný výjazd aj práca mimo pracovného času sa oceňujú individuálne."],["Ako si dohodnem termín?", "Zavolajte na "+company.phoneDisplay+" alebo pošlite cez WhatsApp fotografiu, adresu a krátky opis poruchy. Dostupnosť vám potvrdíme priamo."]].map(([q,a])=><details key={q} className="mt-4 border-t border-primary/20 pt-4"><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-2 leading-7">{a}</p></details>)}
+          <h2 className="text-xl font-bold">Časté otázky pred objednaním</h2>
+          {[[d.question,d.answer],
+            [d.followUp,d.explanation],
+            ["Čo je zahrnuté v cene práce?", "Pri položke „"+rates[d.services[0]][0]+"“ je uvedená základná cena práce bez materiálu. Náhradné diely a ďalšie potrebné úkony s vami prejdeme pred začiatkom opravy."],
+            [isTown(d)?"Ako sa počíta výjazd mimo Bratislavy?":"Čo ak treba odstaviť vodu v bytovom dome?", isTown(d)?"Pri objednávke uveďte presnú adresu. Cenu dopravy a možný termín si potvrdíme telefonicky ešte pred výjazdom.":"Ak je potrebná odstávka spoločného rozvodu, dohodnite so správcom prístup k uzáverom a termín odstávky. Dajte nám vedieť, kto bude na mieste."],
+            ["Koľko stojí havarijný zásah?", "Havarijná oprava úniku vody stojí od 80 € za prácu bez materiálu. Urgentný výjazd aj práca mimo pracovného času sa oceňujú individuálne."],["Ako si dohodnem termín?", "Zavolajte na "+company.phoneDisplay+" alebo pošlite cez WhatsApp fotografiu, adresu a krátky opis poruchy. Dostupnosť vám potvrdíme priamo."]].map(([q,a])=><details key={q} className="mt-4 border-t border-primary/20 pt-4"><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-2 leading-7">{a}</p></details>)}
         </section>
       </aside>
     </div>
+    <section className="mt-12 border-t pt-10">
+      <h2 className="mb-6 text-2xl font-bold md:text-3xl">Prečo si vybrať Dobrého Vodára?</h2>
+      <div className="grid gap-6 md:grid-cols-3">
+        {[
+          ["Cena pred opravou", "Najprv prejdeme rozsah práce, materiál a cenu výjazdu. Opravu začneme po dohode s vami."],
+          ["Fotografia cez WhatsApp", "Pošlite detail poruchy aj záber celého priestoru. Pomôže nám to pri výbere náhradných dielov."],
+          ["Priamy kontakt 24/7", "Pri havárii nemusíte čakať na odpoveď na správu. Zavolajte a dohodnite si najbližší možný termín."]
+        ].map(([label,body])=><div key={label}><h3 className="flex items-center gap-2 text-lg font-bold text-primary"><Check size={20}/>{label}</h3><p className="mt-2 leading-7">{body}</p></div>)}
+      </div>
+    </section>
+    <section className="mt-10 grid overflow-hidden rounded-3xl bg-accent md:grid-cols-2">
+      <figure className="relative min-h-64">
+        <Image fill sizes="(min-width:768px) 540px, 100vw" className="object-cover" src={"/images/portfolio/"+d.example+".webp"} alt="Ukážka vodoinštalatérskej práce z portfólia firmy Dobrý Vodár"/>
+        <figcaption className="absolute bottom-4 left-4 rounded-lg bg-white px-3 py-2 text-sm font-semibold text-primary">Z nášho portfólia</figcaption>
+      </figure>
+      <div className="self-center p-6 md:p-10">
+        <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-primary">Hodnotenie našich služieb</h2>
+        <blockquote className="text-lg leading-8">„{quote}“</blockquote>
+        <p className="mt-4 font-bold">{author}</p>
+      </div>
+    </section>
+    <nav aria-label="Ďalšie lokality" className="mt-10">
+      <h2 className="text-xl font-bold">Ďalšie lokality, kde vám pomôžeme</h2>
+      <div className="mt-4 flex flex-wrap gap-3">{d.nearby.map(slug=>{
+        const area = districts.find(item=>item.slug===slug);
+        return area && <a key={slug} href={pathFor(area)} className="inline-flex items-center gap-2 rounded-xl border px-4 py-3 font-semibold text-primary hover:bg-accent"><MapPin size={16}/>{area.name}<ChevronRight size={16}/></a>;
+      })}</div>
+    </nav>
     <div id="kontakt" className="scroll-mt-28 mt-10 flex flex-wrap items-center justify-between gap-5 rounded-2xl border bg-card p-6"><div><h2 className="text-xl font-bold">Potrebujete vodára {d.where}?</h2><a href={root} className="mt-1 inline-block text-primary underline">Všetky lokality</a></div><Contact area={d}/></div>
   </div>;
 }
@@ -142,7 +205,7 @@ export default async function Areas({ params }: Props) {
           <div>
             <div className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-primary"><MapPin size={18}/>{d?(isTown(d)?"Okolie Bratislavy":"Bratislava "+d.zone):"17 mestských častí · 3 mestá v okolí"}</div>
             <h1 className="text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">{d?"Vodoinštalatér ":"Vodár v Bratislave a okolí"}{d&&<span className="mt-1 block text-primary">{d.name}</span>}</h1>
-            <p className="my-5 max-w-lg text-lg leading-7">{d?"Potrebujete opraviť únik vody, uvoľniť odpad alebo vymeniť batériu? Prídeme k vám domov aj do prevádzky "+d.where+".":"Vyberte si mestskú časť Bratislavy alebo mesto v okolí. Nájdete tu ceny opráv, možnosti montáže aj praktické rady pred výjazdom vodára."}</p>
+            <p className="my-5 max-w-lg text-lg leading-7">{d?d.lead:"Vyberte si mestskú časť Bratislavy alebo mesto v okolí. Nájdete tu ceny opráv, možnosti montáže aj praktické rady pred výjazdom vodára."}</p>
             <Contact area={d}/>
             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold"><span className="flex items-center gap-2"><Clock3 size={16} className="text-primary"/>Pohotovosť 24/7</span><span className="flex items-center gap-2"><Check size={17} className="text-primary"/>Cena vopred</span></div>
           </div>
