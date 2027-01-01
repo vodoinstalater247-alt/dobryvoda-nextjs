@@ -8,11 +8,11 @@ const ServicesSection = () => {
   const headerRef = useScrollAnimation({ threshold: 0.2 });
   const cardsRef = useScrollAnimation({ threshold: 0.1 });
   const noteRef = useScrollAnimation({ threshold: 0.2 });
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const emergencyServices = [
     { label: t("services.emergency.1"), href: "/oprava-potrubia" },
-    { label: t("services.emergency.2"), href: "/oprava-potrubia" },
+    { label: t("services.emergency.2"), href: "/sluzby/havarijna-sluzba" },
     { label: t("services.emergency.3"), href: "/vymena-rozvodov" },
     { label: t("services.emergency.4"), href: "/upchaty-odpad" },
   ];
@@ -121,6 +121,7 @@ const ServicesSection = () => {
           </p>
         </div>
       </div>
+        <div className="mt-7 text-center"><Link href="/sluzby" className="inline-block rounded-xl bg-primary px-6 py-3 font-semibold text-white hover:underline">{language === "sk" ? "Pozrieť všetky služby" : "View all services"} →</Link></div>
     </section>
   );
 };

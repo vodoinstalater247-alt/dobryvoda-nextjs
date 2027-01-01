@@ -13,39 +13,46 @@ type Props = { params: Promise<{ district?: string[] }> };
 
 const rates = {
   leak: ["Oprava úniku vody", 50, "oprava-potrubia"],
-  check: ["Kontrola a diagnostika poruchy", 40, "oprava-potrubia"],
+  check: ["Kontrola a diagnostika poruchy", 40, "sluzby/vyhladavanie-uniku-vody"],
   valve: ["Výmena ventilu", 40, "vymena-ventilov"],
   tap: ["Výmena vodovodnej batérie", 50, "montaz-baterie"],
   kitchen: ["Výmena kuchynskej batérie", 50, "montaz-baterie"],
-  sink: ["Pripojenie drezu", 50, "montaz-sanity"],
+  sink: ["Pripojenie drezu", 50, "sluzby/montaz-drezu"],
   basin: ["Pripojenie umývadla", 50, "montaz-umyvadla"],
   siphon: ["Výmena sifónu", 40, "vymena-sifonu"],
-  trap: ["Čistenie sifónu", 40, "upchaty-odpad"],
+  trap: ["Čistenie sifónu", 40, "sluzby/cistenie-sifonu"],
   drain: ["Čistenie odpadu", 60, "upchaty-odpad"],
   clean: ["Krtkovanie odpadu", 80, "krtkovanie"],
-  camera: ["Kamerová diagnostika kanalizácie", 40, "kanalizacia"],
-  rad: ["Výmena radiátorového ventilu", 70, "oprava-kurenia"],
+  camera: ["Kamerová diagnostika kanalizácie", 40, "sluzby/kamerova-kontrola-kanalizacie"],
+  rad: ["Výmena radiátorového ventilu", 70, "sluzby/vymena-radiatoroveho-ventilu"],
   head: ["Výmena termostatickej hlavice", 25, "oprava-kurenia"],
   bleed: ["Odvzdušnenie radiátora", 20, "oprava-kurenia"],
   water: ["Montáž vodovodného potrubia", 15, "vymena-rozvodov"],
-  waste: ["Montáž odpadového potrubia", 15, "vymena-rozvodov"],
+  waste: ["Montáž odpadového potrubia", 15, "sluzby/vymena-odpadoveho-potrubia"],
   wc: ["Oprava WC", 50, "oprava-wc"],
   inlet: ["Výmena napúšťacieho ventilu WC", 40, "oprava-wc"],
   outlet: ["Výmena vypúšťacieho ventilu WC", 50, "oprava-wc"],
   bath: ["Výmena vaňového sifónu", 80, "vymena-sifonu"],
-  seal: ["Silikónovanie vane", 60, "montaz-sanity"],
+  seal: ["Silikónovanie vane", 60, "sluzby/silikonovanie-vane-a-sprchy"],
   washer: ["Výmena práčkového ventilu", 40, "vymena-ventilov"],
-  machine: ["Pripojenie práčky", 30, "zapojenie-spotrebicov"],
-  dishwasher: ["Pripojenie umývačky riadu", 30, "zapojenie-spotrebicov"],
-  showertray: ["Montáž sprchovej vaničky", 100, "montaz-sprchy"],
+  machine: ["Pripojenie práčky", 30, "sluzby/zapojenie-pracky"],
+  dishwasher: ["Pripojenie umývačky riadu", 30, "sluzby/zapojenie-umyvacky"],
+  showertray: ["Montáž sprchovej vaničky", 100, "sluzby/montaz-sprchovej-vanicky"],
   shower: ["Montáž sprchového kúta", 150, "montaz-sprchy"],
   module: ["Montáž modulu Geberit", 150, "montaz-sanity"],
-  hung: ["Montáž závesného WC", 100, "montaz-sanity"],
-  mixer: ["Výmena sprchovej batérie", 50, "montaz-baterie"],
+  hung: ["Montáž závesného WC", 100, "sluzby/montaz-wc"],
+  mixer: ["Výmena sprchovej batérie", 50, "sluzby/vymena-sprchovej-baterie"],
   thermo: ["Výmena termostatickej batérie", 60, "montaz-baterie"],
   hose: ["Výmena sprchovej hadice", 20, "montaz-sprchy"],
 } as const;
 const basic = ["leak", "wc", "tap", "drain", "clean", "siphon", "basin", "machine", "rad", "water"] as const;
+
+function guidePath(key: (typeof basic)[number], title: string) {
+  if (key === "machine" && title.includes("umývačk")) return "/sluzby/zapojenie-umyvacky";
+  if (key === "rad" && !title.includes("ventilu")) return "/oprava-kurenia";
+  if (key === "tap" && title.startsWith("Oprava")) return "/sluzby/oprava-baterie";
+  return "/" + rates[key][2];
+}
 
 type Guide = readonly [key: (typeof basic)[number], title: string, detail: string];
 const serviceGuides: Record<District["slug"], readonly [Guide, Guide, Guide, Guide]> = {
@@ -288,7 +295,7 @@ function Details({ d }: { d: District }) {
     <section className="mt-10 rounded-2xl border bg-card p-6 md:p-8">
       <h2 className="text-2xl font-bold">{d.serviceHeading} {d.where}</h2>
       <p className="mt-3 max-w-4xl leading-7">{d.serviceDetail}</p>
-      <a className="mt-4 inline-flex items-center gap-2 font-semibold text-primary hover:underline" href={"/"+d.relatedService}>
+      <a className="mt-4 inline-flex items-center gap-2 font-semibold text-primary hover:underline" href={d.slug === "cunovo" ? "/sluzby/vyhladavanie-uniku-vody" : "/"+d.relatedService}>
         {d.serviceHeading} – podrobnosti o službe <ArrowRight size={17}/>
       </a>
     </section>
@@ -298,7 +305,7 @@ function Details({ d }: { d: District }) {
         {serviceGuides[d.slug].map(([key, title, detail]) => (
           <div key={key} className="rounded-2xl border bg-card p-5">
             <h3 className="text-lg font-semibold">
-              <a className="inline-flex items-center gap-2 text-primary hover:underline" href={"/" + rates[key][2]}>
+              <a className="inline-flex items-center gap-2 text-primary hover:underline" href={guidePath(key, title)}>
                 {title} <ArrowRight size={17} className="shrink-0" aria-hidden="true"/>
               </a>
             </h3>

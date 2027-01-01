@@ -12,7 +12,7 @@ const Footer = () => {
 
   const quickLinks = [
     { name: t("nav.home"), href: "/" },
-    { name: t("nav.services"), href: "/#sluzby" },
+    { name: t("nav.services"), href: "/sluzby" },
     { name: t("nav.pricing"), href: "/cennik" },
     { name: t("nav.work"), href: "/#prace" },
     { name: t("nav.references"), href: "/#referencie" },
@@ -22,7 +22,8 @@ const Footer = () => {
   ];
 
   const serviceLinks = [
-    { name: t("footer.service.1"), href: "/oprava-potrubia" },
+    { name: t("footer.service.1"), href: "/sluzby/havarijna-sluzba" },
+    { name: language === "sk" ? "Všetky služby" : "All services", href: "/sluzby" },
     { name: t("footer.service.2"), href: "/montaz-sanity" },
     { name: t("footer.service.8"), href: "/montaz-umyvadla" },
     { name: t("footer.service.3"), href: "/oprava-potrubia" },
