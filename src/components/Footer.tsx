@@ -8,7 +8,7 @@ import { businessProfile } from "@/lib/business-profile";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const quickLinks = [
     { name: t("nav.home"), href: "/" },
@@ -17,6 +17,7 @@ const Footer = () => {
     { name: t("nav.work"), href: "/#prace" },
     { name: t("nav.references"), href: "/#referencie" },
     { name: t("nav.blog"), href: "/blog" },
+    { name: language === "sk" ? "Oblasti pôsobenia" : "Service areas", href: "/oblasti-posobenia" },
     { name: t("nav.contact"), href: "/#kontakt" },
   ];
 
