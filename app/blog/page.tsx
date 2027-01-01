@@ -6,17 +6,29 @@ import BlogSiteShell from "@/components/BlogSiteShell";
 import { BLOG_FALLBACK_IMAGES, BLOG_PAGE_SIZE, publishedArticlesPage } from "@/lib/blog";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Blog | Dobrý Vodár", description: "Praktické rady o vodoinštalácii a údržbe domácnosti.", alternates: { canonical: "https://dobryvodar.sk/blog" } };
+const pageHref = (page: number) => page === 1 ? "/blog" : `/blog?page=${page}`;
 
 type BlogPageProps = { searchParams: Promise<{ page?: string }> };
 
+function pageNumber(value?: string) {
+  const page = Number(value);
+  return Number.isSafeInteger(page) && page > 0 ? page : 1;
+}
+
+export async function generateMetadata({ searchParams }: BlogPageProps): Promise<Metadata> {
+  const page = pageNumber((await searchParams).page);
+  return {
+    title: `Blog o vode a opravách v domácnosti${page > 1 ? " – " + page : ""} | Dobrý Vodár`,
+    description: "Praktické rady o vodoinštalácii a údržbe domácnosti.",
+    alternates: { canonical: "https://dobryvodar.sk" + pageHref(page) },
+  };
+}
+
 export default async function BlogPage({ searchParams }: BlogPageProps) {
-  const requestedPage = Number.parseInt((await searchParams).page ?? "1", 10);
-  const page = Number.isFinite(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+  const page = pageNumber((await searchParams).page);
   const { articles, total } = await publishedArticlesPage(page);
   const totalPages = Math.max(1, Math.ceil(total / BLOG_PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
-  const pageHref = (targetPage: number) => targetPage === 1 ? "/blog" : `/blog?page=${targetPage}`;
   return <BlogSiteShell><section className="hero-gradient px-5 py-12 sm:px-6 md:px-10 md:py-20"><div className="mx-auto max-w-6xl">
     <Link href="/" className="text-sm font-semibold text-primary hover:underline">← Späť na hlavnú stránku</Link>
     <p className="mt-6 text-sm font-bold uppercase tracking-[0.2em] text-primary">Dobrý vodár</p>
@@ -31,7 +43,13 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
       </div>
     </article></Link>})}</div>{totalPages > 1 ? <nav className="mt-10 flex flex-wrap items-center justify-center gap-2" aria-label="Stránkovanie blogu">
       {currentPage > 1 ? <Link href={pageHref(currentPage - 1)} className="rounded-lg border bg-card px-4 py-2 font-semibold transition-colors hover:bg-secondary">← Predchádzajúca</Link> : null}
-      <span className="px-3 py-2 text-sm text-muted-foreground">Strana {currentPage} z {totalPages}</span>
+      {Array.from({ length: totalPages }, (_, index) => index + 1).map(number => (
+        <Link key={number} href={pageHref(number)} prefetch={false}
+          aria-label={`Strana ${number}`} aria-current={number === currentPage ? "page" : undefined}
+          className="rounded-lg border bg-card px-4 py-2 font-semibold hover:bg-secondary aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground">
+          {number}
+        </Link>
+      ))}
       {currentPage < totalPages ? <Link href={pageHref(currentPage + 1)} className="rounded-lg bg-primary px-4 py-2 font-semibold text-primary-foreground transition-opacity hover:opacity-90">Ďalšia →</Link> : null}
     </nav> : null}</> : <p className="rounded-2xl border border-dashed bg-card p-8 text-muted-foreground">Prvé články sa zobrazia čoskoro.</p>}
   </div></section></BlogSiteShell>;
