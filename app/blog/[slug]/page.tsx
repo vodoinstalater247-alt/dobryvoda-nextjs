@@ -82,7 +82,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!article) return {};
 
   const title = article.seo_title || article.title;
-  const description = article.seo_description || article.excerpt || undefined;
+  const intro = plainText((article.excerpt?.trim() || article.content_html).replace(/<[^>]+>/g, " "))
+    .replace(/\s+/g, " ").replace(/\s+([.,!?])/g, "$1").trim();
+  const preview = intro.length <= 160 ? intro : intro.slice(0, 160).replace(/\s+\S*$/, "").replace(/[,;:]$/, "") + "…";
+  const description = article.seo_description?.trim() || preview || title;
 
   return {
     title,
