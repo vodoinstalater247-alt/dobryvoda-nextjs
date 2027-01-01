@@ -8,6 +8,7 @@ import { districts } from "@/lib/districts";
 
 const root = "/oblasti-posobenia";
 type District = (typeof districts)[number];
+const isTown = (d: District) => String(d.zone) === "Okolie";
 type Props = { params: Promise<{ district?: string[] }> };
 
 const rates = {
@@ -60,8 +61,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const d = findDistrict((await params).district);
-  const title = d ? "Vodoinštalatér " + d.name + " | Dobrý Vodár 24/7" : "Vodár v Bratislave – všetky mestské časti | Dobrý Vodár";
-  const description = d ? d.topic + (d.topic.endsWith("?") ? " " : ". ") + "Vodár " + d.where + " pre opravy vody, montáž a čistenie odpadov. Pohotovosť 24/7 na " + company.phoneDisplay + "." : "Vyberte si jednu zo 17 mestských častí Bratislavy. Pozrite si ceny opráv, možnosti montáže a kontakt na vodoinštalatérsku pohotovosť.";
+  const title = d ? "Vodoinštalatér " + d.name + " | Dobrý Vodár 24/7" : "Vodár v Bratislave a okolí | Dobrý Vodár";
+  const description = d ? d.topic + (d.topic.endsWith("?") ? " " : ". ") + "Vodár " + d.where + " pre opravy vody, montáž a čistenie odpadov. Pohotovosť 24/7 na " + company.phoneDisplay + "." : "Vodár pre 17 mestských častí Bratislavy aj pre Šamorín, Stupavu a Pezinok. Pozrite si ceny opráv, možnosti montáže a kontakt na vodoinštalatérsku pohotovosť.";
   const url = company.website + pathFor(d);
   return { title, description, alternates: { canonical: url },
     openGraph: { type: "website", title, description, url, locale: "sk_SK" } };
@@ -78,15 +79,15 @@ function Contact({ area }: { area?: District }) {
 function Directory() {
   return <div className="mx-auto max-w-6xl px-5 py-10 md:py-14">
     <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
-      <h2 className="text-2xl font-bold md:text-3xl">Vyberte mestskú časť</h2>
+      <h2 className="text-2xl font-bold md:text-3xl">Vyberte mestskú časť alebo mesto</h2>
       <a href="/cennik" className="flex items-center gap-2 font-semibold text-primary hover:underline">Cenník služieb <ArrowRight size={17}/></a>
     </div>
     <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-      {["I","II","III","IV","V"].map(zone=><section key={zone} className="rounded-2xl border bg-card p-5 shadow-sm">
-        <h3 className="mb-2 flex items-center gap-2 border-b pb-3 font-bold text-primary"><MapPin size={18}/> Bratislava {zone}</h3>
+      {["I","II","III","IV","V","Okolie"].map(zone=><section key={zone} className="rounded-2xl border bg-card p-5 shadow-sm">
+        <h3 className="mb-2 flex items-center gap-2 border-b pb-3 font-bold text-primary"><MapPin size={18}/> {zone==="Okolie"?"Okolie Bratislavy":"Bratislava "+zone}</h3>
         {districts.filter(d=>d.zone===zone).map(d=><a href={pathFor(d)} key={d.slug} className="flex items-center justify-between gap-1 rounded-lg px-2 py-2.5 font-semibold hover:bg-accent hover:text-primary">{d.name}<ChevronRight size={17} className="text-primary"/></a>)}
       </section>)}
-      <section id="kontakt" className="scroll-mt-28 rounded-2xl bg-primary p-6 text-white"><Clock3 size={28}/><h3 className="mt-4 text-xl font-bold">Havarijná služba 24/7</h3><p className="my-4 leading-relaxed">Pri úniku vody volajte priamo. Uveďte ulicu, číslo domu a či sa podarilo zastaviť vodu. Termín a cenu výjazdu si dohodneme telefonicky.</p><a href={"tel:"+company.phone} className="text-xl font-bold underline underline-offset-4">{company.phoneDisplay}</a></section>
+      <section id="kontakt" className="col-span-full scroll-mt-28 rounded-2xl bg-primary p-6 text-white"><Clock3 size={28}/><h3 className="mt-4 text-xl font-bold">Havarijná služba 24/7</h3><p className="my-4 leading-relaxed">Pri úniku vody volajte priamo. Uveďte ulicu, číslo domu a či sa podarilo zastaviť vodu. Termín a cenu výjazdu si dohodneme telefonicky.</p><a href={"tel:"+company.phone} className="text-xl font-bold underline underline-offset-4">{company.phoneDisplay}</a></section>
     </div>
   </div>;
 }
@@ -97,14 +98,14 @@ function Details({ d }: { d: District }) {
     "@context": "https://schema.org", "@type":"Service", name:"Vodoinštalatér " + d.name,
     url: company.website + pathFor(d), serviceType: "Vodoinštalatérske služby",
     provider: {"@type":"Plumber", name:company.brandName, telephone:company.phone, url:company.website},
-    areaServed: {"@type":"AdministrativeArea",name:"Bratislava – "+d.name},
+    areaServed: isTown(d) ? {"@type":"City",name:d.name} : {"@type":"AdministrativeArea",name:"Bratislava – "+d.name},
   };
   return <div className="mx-auto max-w-6xl px-5 py-10 md:py-14">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
     <div className="grid items-start gap-8 lg:grid-cols-[1.25fr_1fr]">
       <section>
         <h2 className="text-2xl font-bold md:text-3xl">Služby a ceny práce</h2>
-        <p className="mb-5 mt-2 text-muted-foreground">Orientačné ceny bez materiálu. Presnú cenu potvrdíme pred začiatkom práce.</p>
+        <p className="mb-5 mt-2 text-muted-foreground">Orientačné ceny bez materiálu. Presnú cenu potvrdíme pred začiatkom práce.{isTown(d) && " Cenu výjazdu mimo Bratislavy si dohodneme telefonicky pri objednávke."}</p>
         <div className="divide-y overflow-hidden rounded-2xl border bg-white shadow-sm">
           {services.map(key=>{const [label,price,slug]=rates[key];return <a key={key} href={"/"+slug} className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-accent sm:px-5">
             <span className="font-medium">{label}</span><span className="flex shrink-0 items-center gap-1 font-bold text-primary">od {price} €{key==="water"||key==="waste"?"/bm":""}<ChevronRight size={15}/></span>
@@ -125,7 +126,7 @@ function Details({ d }: { d: District }) {
         </section>
       </aside>
     </div>
-    <div id="kontakt" className="scroll-mt-28 mt-10 flex flex-wrap items-center justify-between gap-5 rounded-2xl border bg-card p-6"><div><h2 className="text-xl font-bold">Potrebujete vodára {d.where}?</h2><a href={root} className="mt-1 inline-block text-primary underline">Všetky mestské časti</a></div><Contact area={d}/></div>
+    <div id="kontakt" className="scroll-mt-28 mt-10 flex flex-wrap items-center justify-between gap-5 rounded-2xl border bg-card p-6"><div><h2 className="text-xl font-bold">Potrebujete vodára {d.where}?</h2><a href={root} className="mt-1 inline-block text-primary underline">Všetky lokality</a></div><Contact area={d}/></div>
   </div>;
 }
 
@@ -139,9 +140,9 @@ export default async function Areas({ params }: Props) {
         </nav>
         <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_1fr]">
           <div>
-            <div className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-primary"><MapPin size={18}/>{d?"Bratislava "+d.zone:"17 mestských častí"}</div>
-            <h1 className="text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">{d?"Vodoinštalatér ":"Vodár v Bratislave"}{d&&<span className="mt-1 block text-primary">{d.name}</span>}</h1>
-            <p className="my-5 max-w-lg text-lg leading-7">{d?"Potrebujete opraviť únik vody, uvoľniť odpad alebo vymeniť batériu? Prídeme k vám domov aj do prevádzky "+d.where+".":"Vyberte si svoju mestskú časť. Nájdete tu ceny opráv, možnosti montáže aj praktické rady pred výjazdom vodára."}</p>
+            <div className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-primary"><MapPin size={18}/>{d?(isTown(d)?"Okolie Bratislavy":"Bratislava "+d.zone):"17 mestských častí · 3 mestá v okolí"}</div>
+            <h1 className="text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">{d?"Vodoinštalatér ":"Vodár v Bratislave a okolí"}{d&&<span className="mt-1 block text-primary">{d.name}</span>}</h1>
+            <p className="my-5 max-w-lg text-lg leading-7">{d?"Potrebujete opraviť únik vody, uvoľniť odpad alebo vymeniť batériu? Prídeme k vám domov aj do prevádzky "+d.where+".":"Vyberte si mestskú časť Bratislavy alebo mesto v okolí. Nájdete tu ceny opráv, možnosti montáže aj praktické rady pred výjazdom vodára."}</p>
             <Contact area={d}/>
             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold"><span className="flex items-center gap-2"><Clock3 size={16} className="text-primary"/>Pohotovosť 24/7</span><span className="flex items-center gap-2"><Check size={17} className="text-primary"/>Cena vopred</span></div>
           </div>
