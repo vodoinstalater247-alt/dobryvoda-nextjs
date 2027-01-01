@@ -6,6 +6,7 @@ import { ArrowUpRight, Droplets, Siren, Wrench, Bath, WashingMachine, Heater, Wa
 const icons = [Siren, Wrench, Bath, WashingMachine, Heater, Waves, Droplets];
 
 const aliases: Record<string, string> = {
+  "montaz-a-vymena-plynoveho-kotla": "plynový kotol kondenzačný kotol kondenzačného kotla kotly kúrenie",
   "montaz-baterie": "bateria vodovodna kohutik",
   "oprava-baterie": "bateria kohutik kartusa",
   "vymena-sprchovej-baterie": "bateria sprcha",
