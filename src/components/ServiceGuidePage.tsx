@@ -19,7 +19,7 @@ async function readGuide({params}: Props) {
   const guide = guides.find(g => g.slug === slug);
   if (!guide) notFound();
   const url = company.website + "/sluzby/" + slug;
-  const image = "/images/portfolio/" + guide.photo + ".webp";
+  const image = guide.illustration ?? ("/images/portfolio/" + guide.photo + ".webp");
   return {guide, url, image};
 }
 
@@ -58,8 +58,9 @@ export default async function Service(props: Props) {
             <a href={"https://wa.me/"+company.phone.slice(1)+"?text="+encodeURIComponent("Dobrý deň, mám záujem o službu „"+g.label+"“.")} className="inline-flex items-center gap-2 rounded-xl border border-sky-200/50 px-4 py-3 font-semibold hover:bg-white/10"><MessageCircle size={19}/>WhatsApp</a>
           </div>
         </div>
-        <div className="relative min-h-60 lg:min-h-80">
+        <div className={g.illustration ? "relative aspect-square w-full self-center" : "relative min-h-60 lg:min-h-80"}>
           <Image unoptimized src={image} alt={g.alt} fill priority className="object-cover"/>
+          {g.illustration && <span className="absolute bottom-3 right-3 rounded bg-black/70 px-2 py-1 text-xs text-white">Ilustračný obrázok</span>}
         </div>
       </header>
       <div className="mt-9 grid items-start gap-8 lg:grid-cols-[1.42fr_1fr]">
