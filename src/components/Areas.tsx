@@ -63,7 +63,7 @@ const serviceGuides: Record<District["slug"], readonly [Guide, Guide, Guide, Gui
   ],
   "vrakuna": [
     ["wc","Oprava WC pri zatekaní pod misou","Keď sa po spláchnutí objaví mláčka, vodoinštalatér skontroluje prívod z nádržky aj odpadovú manžetu. Dôležité je, na ktorej strane misy sa voda ukáže ako prvá."],
-    ["machine","Napojenie práčky na odpad","Ak voda pri vypúšťaní práčky vyteká pri stene, preveríme uchytenie hadice a priechodnosť odpadu. Spoj potom vyskúšame pri vypúšťaní."],
+    ["machine","Napojenie práčky na odpad","Ak sa voda pri vypúšťaní práčky objavuje pri stene, preveríme uchytenie hadice a priechodnosť odpadu. Po oprave skontrolujeme tesnosť počas skúšobného cyklu."],
     ["tap","Výmena kúpeľňovej batérie","Pri nástennej batérii overíme rozstup prívodov. Ak voda uniká len pri prepnutí na sprchu, skontrolujeme aj prepínač a hadicu."],
     ["rad","Oprava slabo kúriaceho radiátora","Pri objednávke uveďte, či sú studené aj ostatné radiátory v byte. Pomôže to rozlíšiť miestnu poruchu ventilu od problému v rozvode kúrenia."],
   ],
@@ -92,7 +92,7 @@ const serviceGuides: Record<District["slug"], readonly [Guide, Guide, Guide, Gui
     ["machine","Zapojenie práčky v práčovni","Pri samostatnom odpade preveríme výšku napojenia podľa návodu spotrebiča. Pri skúške sledujeme, či odpad zvládne vypustiť vodu bez pretečenia."],
   ],
   "karlova-ves": [
-    ["rad","Kvapkajúci radiátor v byte","Ak sa pri ventile tvorí hrdzavá stopa, skontrolujeme spoj aj teleso ventilu. Pri potrebnej odstávke kúrenia dohodneme postup so zákazníkom a správcom."],
+    ["rad","Kvapkajúci radiátor v byte","Ak sa pri ventile tvorí hrdzavá stopa, skontrolujeme spoj aj teleso ventilu. Pri potrebnej odstávke kúrenia dohodneme postup s vami a so správcom."],
     ["drain","Upchatý odpad pod vaňou","Pri vani s obkladom je dôležitý prístup cez revízne dvierka. Najskôr zistíme, či voda stojí v sifóne alebo ďalej v potrubí."],
     ["machine","Pripojenie práčky k umývadlu","Overíme, či má sifón vhodnú prípojku na hadicu. Pri vypúšťaní práčky skontrolujeme, či sa voda nevracia do umývadla."],
     ["tap","Oprava kvapkajúcej batérie","Pri pákovej batérii zistíme, či voda presakuje okolo páky alebo kvapká z výtoku. Podľa dostupnosti kartuše navrhneme opravu alebo výmenu batérie."],
@@ -112,7 +112,7 @@ const serviceGuides: Record<District["slug"], readonly [Guide, Guide, Guide, Gui
   "devin": [
     ["leak","Vlhká stena pri kúpeľni","Pri obhliadke porovnáme polohu škvrny s trasou prívodov a odpadu. Pomôže, ak viete, či sa škvrna zväčšuje po kúpaní alebo aj cez noc."],
     ["water","Výmena rozvodov v rodinnom dome","Pri postupnej rekonštrukcii určíme, kde sa dá oddeliť opravovaná vetva. Vopred prejdeme, ktoré odberné miesta budú počas práce mimo prevádzky."],
-    ["clean","Krtkovanie kuchynského odpadu","Ak sa drez po vyčistení sifónu znova upchá, preveríme dlhší úsek potrubia smerom k hlavnému odpadu. Po čistení odtok otestujeme plným drezom vody."],
+    ["clean","Krtkovanie kuchynského odpadu","Ak sa drez po vyčistení sifónu znova upchá, preveríme dlhší úsek potrubia smerom k hlavnému odpadu. Po čistení napustíme drez a sledujeme, ako rýchlo voda odtečie."],
     ["tap","Výmena vaňovej batérie","Pri batérii na okraji vane zistíme, ako sa dostať k hadiciam zdola. Pri nástennej verzii zmeriame vzdialenosť prípojok a dosah výtoku nad vaňou."],
   ],
   "devinska-nova-ves": [
@@ -292,23 +292,23 @@ function Details({ d }: { d: District }) {
         {d.serviceHeading} – podrobnosti o službe <ArrowRight size={17}/>
       </a>
     </section>
-      <section className="mt-10" aria-labelledby="local-services">
-        <h2 id="local-services" className="text-2xl font-bold">S čím vám ešte pomôže inštalatér {d.where}?</h2>
-        <div className="mt-5 grid gap-5 md:grid-cols-2">
-          {serviceGuides[d.slug].map(([key, title, detail]) => (
-            <div key={key} className="rounded-2xl border bg-card p-5">
-              <h3 className="text-lg font-semibold">
-                <a className="inline-flex items-center gap-2 text-primary hover:underline" href={"/" + rates[key][2]}>
-                  {title} <ArrowRight size={17} className="shrink-0" aria-hidden="true"/>
-                </a>
-              </h3>
-              <p className="mt-2 leading-7">{detail}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-      <section className="mt-12 border-t pt-10">
-        <h2 className="mb-6 text-2xl font-bold md:text-3xl">Prečo si vybrať Dobrého Vodára?</h2>
+    <section className="mt-10" aria-labelledby="local-services">
+      <h2 id="local-services" className="text-2xl font-bold">S čím vám ešte pomôže inštalatér {d.where}?</h2>
+      <div className="mt-5 grid gap-5 md:grid-cols-2">
+        {serviceGuides[d.slug].map(([key, title, detail]) => (
+          <div key={key} className="rounded-2xl border bg-card p-5">
+            <h3 className="text-lg font-semibold">
+              <a className="inline-flex items-center gap-2 text-primary hover:underline" href={"/" + rates[key][2]}>
+                {title} <ArrowRight size={17} className="shrink-0" aria-hidden="true"/>
+              </a>
+            </h3>
+            <p className="mt-2 leading-7">{detail}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+    <section className="mt-12 border-t pt-10">
+      <h2 className="mb-6 text-2xl font-bold md:text-3xl">Prečo si vybrať Dobrého Vodára?</h2>
       <div className="grid gap-6 md:grid-cols-3">
         {[
           ["Cena pred opravou", "Najprv prejdeme rozsah práce, materiál a cenu výjazdu. Opravu začneme po dohode s vami."],
