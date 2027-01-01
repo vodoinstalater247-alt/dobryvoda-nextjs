@@ -67,7 +67,9 @@ export async function POST(request: NextRequest) {
       allowedSchemes: ["http", "https", "mailto"],
     }),
     cover_image_url: extractCoverImageUrl(article),
-    seo_title: firstText(article, ["seo_title", "meta_title"]) || null, seo_description: firstText(article, ["seo_description", "meta_description"]) || null,
+    seo_title: firstText(article, ["seo_title", "meta_title"]) || null,
+    seo_description: firstText(article, ["seo_description", "meta_description", "metaDescription"])
+      || firstText(payload, ["metaDescription"]) || null,
   }, { onConflict: "source,source_id" }).select("slug").single();
   if (error) { console.error(error); return NextResponse.json({ error: "Unable to publish article" }, { status: 500 }); }
   revalidatePath("/blog"); revalidatePath(`/blog/${data.slug}`); revalidatePath("/sitemap.xml");
