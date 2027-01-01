@@ -89,7 +89,7 @@ export const seoData: Record<
   pipes: {
     slug: "vymena-rozvodov",
     // 58 chars
-    title: "Výmena rozvodov vody Bratislava | Rekonštrukcia | Dobrý Vodár",
+    title: "Výmena rozvodov vody v Bratislave | Dobrý Vodár",
     // 155 chars
     description:
       "Výmena vodovodných a odpadových rozvodov v bytoch a domoch v Bratislave. Pripravíme nové rozvody pri rekonštrukcii podľa možností priestoru. Volajte 0944 562 059.",
