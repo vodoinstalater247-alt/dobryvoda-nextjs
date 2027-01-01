@@ -8,14 +8,14 @@ import {
 import OpravaPotrabiaContent from "./oprava-potrubia-content";
 
 export const metadata: Metadata = {
-  title: "Oprava prasknutého potrubia Bratislava | Únik vody | Dobrý Vodár",
+  title: "Oprava potrubia v Bratislave | Dobrý Vodár",
   description:
     "Havarijná oprava vodovodného potrubia v Bratislave. Lokalizácia a odstránenie úniku vody. Termín zásahu dohodneme podľa situácie. Volajte 0944 562 059.",
   keywords:
     "oprava potrubia, prasknuté potrubie, únik vody bratislava, havarijná služba voda, inštalatér potrubie, oprava rozvodov",
   alternates: { canonical: "https://dobryvodar.sk/oprava-potrubia" },
   openGraph: {
-    title: "Oprava prasknutého potrubia Bratislava | Únik vody | Dobrý Vodár",
+    title: "Oprava potrubia v Bratislave | Dobrý Vodár",
     description:
       "Havarijná oprava vodovodného potrubia v Bratislave. Lokalizácia a odstránenie úniku vody. Termín zásahu dohodneme podľa situácie. Volajte 0944 562 059.",
     url: "https://dobryvodar.sk/oprava-potrubia",
