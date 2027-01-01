@@ -1,5 +1,6 @@
 "use client";
 
+import ServiceMenu from "./ServiceMenu";
 import { useState } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -9,7 +10,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const navLinks = [
     { name: t("nav.home"), href: "/#domov" },
@@ -22,7 +23,7 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="relative md:fixed md:top-0 md:left-0 md:right-0 z-50 bg-card/95 md:backdrop-blur-md border-b border-border">
+    <nav className="relative xl:fixed xl:top-0 xl:left-0 xl:right-0 z-50 bg-card/95 xl:backdrop-blur-md border-b border-border">
       <div className="container mx-auto">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
@@ -31,8 +32,10 @@ const Navbar = () => {
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-6 lg:gap-7">
-            {navLinks.map((link) => (
+          <div className="hidden xl:flex items-center gap-5">
+            {navLinks.map((link) => link.href === "/#sluzby" ? (
+              <ServiceMenu key={link.href} en={language === "en"} />
+            ) : (
               <a
                 key={link.href}
                 href={link.href}
@@ -44,7 +47,7 @@ const Navbar = () => {
           </div>
 
           {/* CTA Button & Language Toggle */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden xl:flex items-center gap-4">
             <LanguageToggle />
             <a href="tel:+421944562059" className="flex items-center gap-2 text-primary font-semibold">
               <Phone className="h-4 w-4" />
@@ -56,12 +59,12 @@ const Navbar = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center gap-3">
+          <div className="xl:hidden flex items-center gap-3">
             <LanguageToggle />
             <button
               className="p-2 text-foreground"
               onClick={() => setIsOpen(!isOpen)}
-              aria-label="Toggle menu"
+              aria-expanded={isOpen} aria-label="Menu"
             >
               {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
@@ -70,9 +73,11 @@ const Navbar = () => {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="md:hidden py-4 border-t border-border animate-fade-in">
+          <div className="xl:hidden py-4 border-t border-border animate-fade-in">
             <div className="flex flex-col gap-4">
-              {navLinks.map((link) => (
+              {navLinks.map((link) => link.href === "/#sluzby" ? (
+                <ServiceMenu key={link.href} en={language === "en"} mobile />
+              ) : (
                 <a
                   key={link.href}
                   href={link.href}
