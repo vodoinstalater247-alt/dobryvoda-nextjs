@@ -161,6 +161,13 @@ function Details({ d }: { d: District }) {
         </section>
       </aside>
     </div>
+    <section className="mt-10 rounded-2xl border bg-card p-6 md:p-8">
+      <h2 className="text-2xl font-bold">{d.serviceHeading} {d.where}</h2>
+      <p className="mt-3 max-w-4xl leading-7">{d.serviceDetail}</p>
+      <a className="mt-4 inline-flex items-center gap-2 font-semibold text-primary hover:underline" href={"/"+d.relatedService}>
+        {d.serviceHeading} – podrobnosti o službe <ArrowRight size={17}/>
+      </a>
+    </section>
     <section className="mt-12 border-t pt-10">
       <h2 className="mb-6 text-2xl font-bold md:text-3xl">Prečo si vybrať Dobrého Vodára?</h2>
       <div className="grid gap-6 md:grid-cols-3">
