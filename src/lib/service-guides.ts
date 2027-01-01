@@ -987,5 +987,43 @@ export const guides = [
       ]
     ],
     "note": "Cenu za napojenie kondenzátu určíme podľa dostupného odpadu, hadice a potrebných prípojok."
+  },
+  {
+    "slug": "montaz-a-vymena-plynoveho-kotla",
+    "label": "Montáž a výmena plynového kotla",
+    "title": "Montáž a výmena plynového kotla",
+    "photo": "radiator-pipework",
+    "alt": "Napojenie vykurovacieho potrubia na radiátor",
+    "prices": [],
+    "parent": "oprava-kurenia",
+    "blog": "/blog/oprava-kvapkajuceho-radiatora-v-bratislave",
+    "article": "Čo skontrolovať pri úniku vody z radiátora",
+    "areas": [
+      "ruzinov",
+      "raca",
+      "pezinok"
+    ],
+    "intro": "Plánujete nový plynový kotol alebo výmenu starého kotla v byte či rodinnom dome? Dohodnite si obhliadku a cenovú ponuku podľa existujúceho kúrenia.",
+    "steps": [
+      [
+        "Výmena starého kotla",
+        "Pri objednávke uveďte model pôvodného kotla a či zabezpečuje aj ohrev vody. Pomôže fotografia zariadenia a viditeľných prípojok bez demontáže krytu. Pri obhliadke preveríme priestor pre nový kotol a potrebné úpravy rozvodov kúrenia a vody."
+      ],
+      [
+        "Montáž kondenzačného kotla",
+        "Pri zmene typu kotla treba posúdiť aj odvod spalín a možnosť odvádzania kondenzátu. V bytovom dome nás vopred upozornite na spoločný komín. Pred objednaním zariadenia si dohodneme rozsah prác a kto zabezpečí jednotlivé odborné úkony."
+      ]
+    ],
+    "faq": [
+      [
+        "Čo zahŕňa cenová ponuka?",
+        "V ponuke rozlíšime demontáž pôvodného kotla, montáž nového zariadenia, materiál a úpravy rozvodov. Osobitne si potvrdíme, či sú zahrnuté aj potrebné kontroly a uvedenie do prevádzky."
+      ],
+      [
+        "Kto môže pripojiť kotol na plyn?",
+        "Zásahy do plynovej časti patria odborne spôsobilej osobe s príslušným oprávnením. Pri uvedení do prevádzky treba zohľadniť aj požiadavky výrobcu konkrétneho kotla."
+      ]
+    ],
+    "note": "Cenu montáže alebo výmeny plynového kotla určíme podľa modelu, stavu prípojok a rozsahu úprav. Pošlite nám cez WhatsApp fotografiu a názov obce alebo mestskej časti."
   }
 ];

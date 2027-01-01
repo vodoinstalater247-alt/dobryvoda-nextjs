@@ -163,6 +163,11 @@ export const categories = [
         "en": "Radiator valve replacement"
       },
       {
+        "href": "/sluzby/montaz-a-vymena-plynoveho-kotla",
+        "name": "Montáž a výmena plynového kotla",
+        "en": "Gas boiler installation and replacement"
+      },
+      {
         "href": "/montaz-bojleru",
         "name": "Montáž bojlera",
         "en": "Water heater installation"
