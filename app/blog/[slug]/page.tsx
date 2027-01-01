@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { districts } from "@/lib/districts";
 import { CalendarDays, Clock3 } from "lucide-react";
 import { notFound } from "next/navigation";
 import BlogSiteShell from "@/components/BlogSiteShell";
@@ -107,6 +108,9 @@ export default async function ArticlePage({ params }: Props) {
   const publishedAt = article.published_at || new Date().toISOString();
   const image = article.cover_image_url || BLOG_FALLBACK_IMAGES[article.id % BLOG_FALLBACK_IMAGES.length];
   const url = `https://dobryvodar.sk/blog/${article.slug}`;
+  const slugParts = `-${article.slug}-`;
+  const namedAreas = districts.filter(d => slugParts.includes(`-${d.slug}-`));
+  const relatedAreas = namedAreas.length ? namedAreas : districts.filter(d => d.article === `/blog/${article.slug}`);
   const { html: formattedContent, headings } = formatArticleHtml(article.content_html);
   const tocHeadings = headings.filter((heading) => heading.level === 2);
   const schema = {
@@ -180,6 +184,19 @@ export default async function ArticlePage({ params }: Props) {
               dangerouslySetInnerHTML={{ __html: formattedContent }}
             />
           </div>
+          {relatedAreas.length > 0 && (
+            <aside className="mx-auto mt-10 max-w-6xl rounded-2xl bg-secondary p-6">
+              <h2 className="text-xl font-bold">Potrebujete pomoc s opravou alebo montážou?</h2>
+              <div className="mt-3 flex flex-wrap gap-x-6 gap-y-3">
+                {relatedAreas.map(d => (
+                  <Link key={d.slug} href={`/oblasti-posobenia/${d.slug}`} className="font-semibold text-primary underline underline-offset-4">
+                    Inštalatér {d.where} – služby a ceny
+                  </Link>
+                ))}
+                <Link href="/oblasti-posobenia" className="font-semibold text-primary hover:underline">Všetky lokality</Link>
+              </div>
+            </aside>
+          )}
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
         </div>
       </article>
