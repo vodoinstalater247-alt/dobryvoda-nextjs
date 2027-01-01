@@ -4,7 +4,7 @@ import { ServiceSchemas } from "@/lib/service-schemas";
 import { makeServiceMetadata } from "@/lib/service-metadata";
 import { genericServiceFaqs } from "@/lib/generic-service-faqs";
 
-const title = "Montáž umývadla Bratislava | Pripojenie a výmena | Dobrý Vodár";
+const title = "Montáž umývadla v Bratislave | Dobrý Vodár";
 const description = "Montáž a výmena umývadla v Bratislave: pripojenie batérie, sifónu a odpadu, kontrola tesnosti a presné osadenie.";
 export const metadata: Metadata = makeServiceMetadata({ title, description, slug: "montaz-umyvadla", image: "/images/portfolio/installed-basin-faucet.webp" });
 
