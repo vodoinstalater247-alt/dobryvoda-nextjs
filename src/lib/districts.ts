@@ -321,5 +321,62 @@ export const districts = [
     "answer": "Nie automaticky. Vopred si dohodnite rozsah lokalizácie, sprístupnenie poškodeného miesta, samotnú opravu a následnú obnovu povrchu.",
     "article": "/blog/oprava-prasknuteho-potrubia-v-podlahe-v-bratislave",
     "articleTitle": "Oprava prasknutého potrubia v podlahe v Bratislave"
+  },
+  {
+    "zone": "Okolie",
+    "name": "Šamorín",
+    "where": "v Šamoríne",
+    "slug": "samorin",
+    "image": "bathtub-shower-mixer",
+    "services": [
+      "mixer",
+      "thermo",
+      "hose"
+    ],
+    "topic": "Kvapká sprcha aj po zatvorení batérie?",
+    "intro": "Pri objednávke opravy v Šamoríne nám povedzte, či voda vyteká zo sprchovej hlavice, pri hadici alebo zo spoja pri stene. Každé miesto si vyžaduje inú opravu.",
+    "tip": "Pošlite záber celej batérie aj detail miesta, kde sa tvorí kvapka. Pri podomietkovej batérii pomôže označenie výrobcu na ovládači.",
+    "question": "Treba hneď kúpiť novú batériu?",
+    "answer": "Ak voda uniká len v mieste pripojenia hadice, môže stačiť výmena tesnenia alebo hadice. S nákupom batérie počkajte, kým overíme príčinu.",
+    "article": "/blog/instalacia-sprchovej-baterie-so-sprchou-postup-krok-za-krokom",
+    "articleTitle": "Ako namontovať sprchovú batériu krok za krokom"
+  },
+  {
+    "zone": "Okolie",
+    "name": "Stupava",
+    "where": "v Stupave",
+    "slug": "stupava",
+    "image": "siphon-replacement-metal",
+    "services": [
+      "siphon",
+      "valve",
+      "tap"
+    ],
+    "topic": "Odkiaľ sa berie voda pod umývadlom?",
+    "intro": "Ak máte v Stupave mokrú skrinku pod umývadlom, všimnite si, či sa voda objavuje iba pri vypúšťaní umývadla alebo aj vtedy, keď batériu nikto nepoužíva.",
+    "tip": "Odfoťte priestor pod umývadlom od odtoku až po rohové ventily. Ak je sifón schovaný za zásuvkou, uveďte, či sa dá zásuvka vybrať.",
+    "question": "Prečo je skrinka mokrá, aj keď je sifón suchý?",
+    "answer": "Voda môže stekať po prívodnej hadičke z batérie alebo z ventilu. Pri obhliadke skontrolujeme prívod vody aj odtok.",
+    "article": "/blog/vodar-stupava",
+    "articleTitle": "Vodár v Stupave – opravy, montáž a ceny prác"
+  },
+  {
+    "zone": "Okolie",
+    "name": "Pezinok",
+    "where": "v Pezinku",
+    "slug": "pezinok",
+    "image": "installed-kitchen-faucet",
+    "services": [
+      "sink",
+      "kitchen",
+      "dishwasher"
+    ],
+    "topic": "Meníte kuchynskú linku a potrebujete zapojiť drez?",
+    "intro": "Pri plánovaní montáže v Pezinku nám pošlite rozmery drezovej skrinky a fotografiu prípojok. Uveďte, na ktorej strane drezu bude umývačka riadu.",
+    "tip": "Pri hlbokom dreze je dôležitá výška odpadu v stene. Zmerajte vzdialenosť od podlahy po stred odpadového otvoru a priložte nákres drezu s hĺbkou vaničky.",
+    "question": "Dá sa drez aj umývačka zapojiť pri jednej návšteve?",
+    "answer": "Áno, ak je drez osadený, spotrebič na mieste a prípojky sú vhodné pre oba odtoky. Vopred overíme, či treba aj nový ventil alebo sifón s odbočkou.",
+    "article": "/blog/vodar-pezinok",
+    "articleTitle": "Vodár v Pezinku – ako objednať opravu a zistiť cenu"
   }
 ] as const;
