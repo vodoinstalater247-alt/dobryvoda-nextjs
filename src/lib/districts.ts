@@ -16,7 +16,17 @@ export const districts = [
     "question": "Mám pred obhliadkou odstrániť obklad?",
     "answer": "Obklad nechajte na mieste. Odfoťte celú stenu aj detail škvrny a poznačte si, či sa zväčšuje po použití vody.",
     "article": "/blog/ako-odhalit-prasknute-potrubie-v-stene-a-opravit-ho",
-    "articleTitle": "Ako odhaliť prasknuté potrubie v stene a opraviť ho"
+    "articleTitle": "Ako odhaliť prasknuté potrubie v stene a opraviť ho",
+    "nearby": [
+      "ruzinov",
+      "nove-mesto",
+      "petrzalka"
+    ],
+    "review": 5,
+    "example": "pipe-replacement",
+    "lead": "Vlhne vám stena alebo sa objavila škvrna na strope? Pomôžeme nájsť miesto úniku, opraviť potrubie aj vymeniť netesný uzáver.",
+    "followUp": "Čo ak je škvrna v obchode pod bytom?",
+    "explanation": "Ak je to možné, dohodnite prístup do oboch priestorov. Miesto, kde voda presakuje, môže byť ďaleko od poškodeného spoja."
   },
   {
     "zone": "II",
@@ -35,7 +45,17 @@ export const districts = [
     "question": "Čo odfotiť pod drezom?",
     "answer": "Zachyťte oba rohové ventily, hadičky a odpad až po stenu. Ak je k sifónu pripojená umývačka, odfoťte aj jej hadicu.",
     "article": "/blog/instalater-ruzinov",
-    "articleTitle": "Inštalatér v Ružinove – opravy vody a čistenie odpadov"
+    "articleTitle": "Inštalatér v Ružinove – opravy vody a čistenie odpadov",
+    "nearby": [
+      "stare-mesto",
+      "vrakuna",
+      "nove-mesto"
+    ],
+    "review": 4,
+    "example": "pullout-kitchen-faucet",
+    "lead": "Pri výmene kuchynskej batérie skontrolujeme aj prívodné hadičky a sifón. Ak meníte celý drez, dohodneme aj jeho pripojenie.",
+    "followUp": "Zmestí sa pod drez výsuvná batéria?",
+    "explanation": "Závažie hadice potrebuje voľnú dráhu. Pri výbere počítajte s polohou sifónu, košov aj filtrov v skrinke."
   },
   {
     "zone": "II",
@@ -54,7 +74,17 @@ export const districts = [
     "question": "Potrebujem hneď kamerovú kontrolu?",
     "answer": "Pri jednorazovom upchatí často stačí vyčistenie. Kamera pomáha pri opakovaných ťažkostiach alebo pri podozrení na poškodený úsek.",
     "article": "/blog/bublanie-v-odpade-pri-splachovani-ako-zistit-pricinu-a-co-skusit",
-    "articleTitle": "Bublanie v odpade pri splachovaní – príčiny a riešenia"
+    "articleTitle": "Bublanie v odpade pri splachovaní – príčiny a riešenia",
+    "nearby": [
+      "ruzinov",
+      "podunajske-biskupice",
+      "samorin"
+    ],
+    "review": 6,
+    "example": "siphon-replacement-plastic",
+    "lead": "Buble odtok alebo sa voda vracia do sprchy? Podľa rozsahu problému navrhneme čistenie sifónu, krtkovanie alebo kontrolu potrubia kamerou.",
+    "followUp": "Čo ak má rovnaký problém aj sused?",
+    "explanation": "Dajte vedieť správcovi a uveďte poschodia, kde voda neodteká. Pri spoločnej vetve môže byť potrebný prístup k čistiacemu otvoru v dome."
   },
   {
     "zone": "II",
@@ -73,7 +103,17 @@ export const districts = [
     "question": "Ako spoznám, ktorý ventil treba vymeniť?",
     "answer": "Na fotografii označte miesto, kde sa tvorí kvapka. Rozlíšenie netesného spoja od poruchy ventilu môže ušetriť zbytočnú výmenu.",
     "article": "/blog/ako-zastavit-hlavny-privod-vody-postup-pri-uniku-v-byte-alebo-dome",
-    "articleTitle": "Ako uzavrieť hlavný prívod vody v byte alebo dome"
+    "articleTitle": "Ako uzavrieť hlavný prívod vody v byte alebo dome",
+    "nearby": [
+      "vrakuna",
+      "ruzinov",
+      "samorin"
+    ],
+    "review": 6,
+    "example": "concealed-pipes-rough-in",
+    "lead": "Kvapká uzáver pri vodomere alebo nejde odstaviť prívod k práčke? Zistíme, ktorý ventil treba vymeniť a či bude nutná odstávka vody.",
+    "followUp": "Treba odstaviť celý vchod?",
+    "explanation": "Záleží na polohe ventilu. Ak je pred ním funkčný bytový uzáver, často stačí odstaviť byt. Zásah na spoločnom prívode treba dohodnúť so správcom."
   },
   {
     "zone": "III",
@@ -92,7 +132,17 @@ export const districts = [
     "question": "Stačí vymeniť termostatickú hlavicu?",
     "answer": "Hlavica ovláda ventil. Ak presakuje spoj alebo telo ventilu, samotná nová hlavica únik nevyrieši.",
     "article": "/blog/oprava-kvapkajuceho-radiatora-v-bratislave",
-    "articleTitle": "Oprava kvapkajúceho radiátora v Bratislave"
+    "articleTitle": "Oprava kvapkajúceho radiátora v Bratislave",
+    "nearby": [
+      "stare-mesto",
+      "raca",
+      "ruzinov"
+    ],
+    "review": 3,
+    "example": "radiator-pipework",
+    "lead": "Riešime netesné radiátorové ventily, výmenu hlavíc aj odvzdušnenie. Pri objednávke rozlíšime únik vody od problému s reguláciou tepla.",
+    "followUp": "Prečo sa pýtate na typ vykurovania?",
+    "explanation": "Pri spoločnom okruhu môže výmena telesa ventilu vyžadovať dohodu so správcom. Samotná hlavica sa zvyčajne mení bez vypustenia vody."
   },
   {
     "zone": "III",
@@ -111,7 +161,17 @@ export const districts = [
     "question": "Dá sa ponechať časť pôvodných rúrok?",
     "answer": "Závisí to od stavu potrubia, materiálu a prístupnosti spojov. V ponuke si nechajte oddeliť zachované a nové úseky.",
     "article": "/blog/instalater-raca",
-    "articleTitle": "Inštalatér v Rači – opravy vody a výmena batérií"
+    "articleTitle": "Inštalatér v Rači – opravy vody a výmena batérií",
+    "nearby": [
+      "nove-mesto",
+      "vajnory",
+      "pezinok"
+    ],
+    "review": 4,
+    "example": "concealed-pipes-rough-in",
+    "lead": "Presúvate sprchu alebo umývadlo? Pred obkladaním naplánujeme prívody vody, trasu odpadu a napojenie novej sanity.",
+    "followUp": "Kedy má byť známy model umývadla?",
+    "explanation": "Ideálne ešte pred prípravou vývodov. Podľa technického výkresu sa dá overiť výška odpadu aj priestor na sifón v nábytku."
   },
   {
     "zone": "III",
@@ -130,7 +190,17 @@ export const districts = [
     "question": "Ako porovnať ponuky na nový rozvod?",
     "answer": "Porovnajte dĺžky trás, počet odbočiek a ventilov. Sadzba za meter potrubia sama nevyjadruje cenu celej zákazky.",
     "article": "/blog/vymena-rozvodov-vody-v-rodinnom-dome-preco-a-co-prinesie",
-    "articleTitle": "Výmena rozvodov vody v rodinnom dome: prečo a čo prinesie"
+    "articleTitle": "Výmena rozvodov vody v rodinnom dome: prečo a čo prinesie",
+    "nearby": [
+      "raca",
+      "nove-mesto",
+      "pezinok"
+    ],
+    "review": 5,
+    "example": "bathroom-pipework",
+    "lead": "Pri výmene potrubia v dome naplánujeme aj samostatné uzávery. Pri budúcej oprave tak môže zostať zvyšok domu zásobený vodou.",
+    "followUp": "Dá sa oddeliť záhradný kohútik?",
+    "explanation": "Ak má vlastnú prívodnú vetvu, dá sa na nej navrhnúť dostupný uzáver. Pri spoločnej vetve najprv preveríme miesto rozdelenia."
   },
   {
     "zone": "IV",
@@ -149,7 +219,17 @@ export const districts = [
     "question": "Musí sa pri oprave zabudovaného WC búrať?",
     "answer": "Pri mnohých modeloch sa dá mechanizmus vybrať cez servisný otvor za tlačidlom. Rozsah prístupu závisí od typu nádržky.",
     "article": "/blog/oprava-wc-v-karlovej-vsi-pri-poruche-alebo-havarii",
-    "articleTitle": "Oprava WC v Karlovej Vsi pri poruche alebo havárii"
+    "articleTitle": "Oprava WC v Karlovej Vsi pri poruche alebo havárii",
+    "nearby": [
+      "dubravka",
+      "devin",
+      "stare-mesto"
+    ],
+    "review": 6,
+    "example": "wc-replacement",
+    "lead": "Preteká voda do misy alebo nádržka nenapúšťa? Pri stojacom aj závesnom WC skontrolujeme napúšťací a vypúšťací mechanizmus.",
+    "followUp": "Ako zistím model skrytej nádržky?",
+    "explanation": "Pomôže fotografia tlačidla spredu a doklad o kúpe. Ak značku nepoznáte, mechanizmus overíme na mieste cez servisný otvor."
   },
   {
     "zone": "IV",
@@ -168,7 +248,17 @@ export const districts = [
     "question": "Čo ak som už použil čistič odpadu?",
     "answer": "Pri telefonáte povedzte názov prípravku a čas použitia. Technik tak bude vedieť, čo môže zostať v sifóne.",
     "article": "/blog/ako-uvolnit-upchaty-drez-zvonom-alebo-piestom",
-    "articleTitle": "Ako uvoľniť upchatý drez zvonom alebo piestom"
+    "articleTitle": "Ako uvoľniť upchatý drez zvonom alebo piestom",
+    "nearby": [
+      "karlova-ves",
+      "lamac",
+      "devinska-nova-ves"
+    ],
+    "review": 4,
+    "example": "drain-camera-inspection",
+    "lead": "Pri pomalom odtoku z drezu preveríme sifón aj potrubie za ním. Ak sa problém vracia, zistíme, kde má zmysel potrubie skontrolovať.",
+    "followUp": "Prečo sa drez znovu upchá po vyčistení sifónu?",
+    "explanation": "Usadeniny môžu zostať ďalej vo vetve za stenou. Pri objednávke nám povedzte, ako dlho po poslednom čistení drez fungoval."
   },
   {
     "zone": "IV",
@@ -187,7 +277,17 @@ export const districts = [
     "question": "Kto pripraví otvor v doske?",
     "answer": "Dohodnite to pred objednaním dosky. Pri kameni alebo atypickom materiáli si vyžiadajte výrez od dodávateľa podľa šablóny výrobcu.",
     "article": "/blog/montaz-umyvadla-na-dosku-v-bratislave-a-cena",
-    "articleTitle": "Montáž umývadla na dosku v Bratislave a cena"
+    "articleTitle": "Montáž umývadla na dosku v Bratislave a cena",
+    "nearby": [
+      "dubravka",
+      "zahorska-bystrica",
+      "nove-mesto"
+    ],
+    "review": 4,
+    "example": "installed-basin-faucet",
+    "lead": "Montujeme umývadlá, sifóny aj batérie. Pri novej skrinke overíme, či sa zásuvky otvoria aj po pripojení odpadu.",
+    "followUp": "Kedy sa hodí priestorovo úsporný sifón?",
+    "explanation": "Ak bežný sifón zasahuje do zásuvky, môže pomôcť model vedený bližšie k stene. Rozhoduje aj výška odpadového otvoru."
   },
   {
     "zone": "IV",
@@ -206,7 +306,17 @@ export const districts = [
     "question": "Vyrieši problém nový silikón?",
     "answer": "Iba ak voda preniká cez škáru pri okraji vane. Na netesnosť odtokového spoja ani sifónu silikónovanie okraja nepomôže.",
     "article": "/blog/oprava-uniku-vody-pod-vanou-v-byte",
-    "articleTitle": "Oprava úniku vody pod vaňou v byte"
+    "articleTitle": "Oprava úniku vody pod vaňou v byte",
+    "nearby": [
+      "karlova-ves",
+      "devinska-nova-ves",
+      "dubravka"
+    ],
+    "review": 5,
+    "example": "bathtub-installation",
+    "lead": "Po kúpaní zostáva pri vani voda? Preveríme spoj vane s obkladom, prepad aj sifón a navrhneme opravu podľa miesta úniku.",
+    "followUp": "Na čo slúžia revízne dvierka pri vani?",
+    "explanation": "Umožňujú skontrolovať sifón a prepad bez zásahu do obkladu. Pred návštevou stačí uvoľniť priestor pred nimi."
   },
   {
     "zone": "IV",
@@ -225,7 +335,17 @@ export const districts = [
     "question": "Môžem si objednať iba pripojenie práčky?",
     "answer": "Áno. Ak sú prívod a odpad pripravené, stačí uviesť typ spotrebiča a dohodnúť termín pripojenia.",
     "article": "/blog/vodoinstalater-devinska-nova-ves-ceny-a-sluzby-v-byte",
-    "articleTitle": "Vodoinštalatér Devínska Nová Ves: ceny a služby v byte"
+    "articleTitle": "Vodoinštalatér Devínska Nová Ves: ceny a služby v byte",
+    "nearby": [
+      "devin",
+      "dubravka",
+      "zahorska-bystrica"
+    ],
+    "review": 4,
+    "example": "siphon-replacement-metal",
+    "lead": "Pripájame práčky a umývačky, meníme ventily a kontrolujeme napojenie odtokových hadíc. Pri dvoch spotrebičoch preveríme aj spoločný odpad.",
+    "followUp": "Môžu práčka a umývačka používať jeden sifón?",
+    "explanation": "Áno, ak je sifón určený pre dva spotrebiče a odpad má dostatočnú kapacitu. Overíme aj požiadavky oboch výrobcov."
   },
   {
     "zone": "IV",
@@ -244,7 +364,17 @@ export const districts = [
     "question": "Platí cena za vaničku aj pre zapustený žľab?",
     "answer": "Nie. Žľab a vanička vyžadujú odlišnú prípravu. Montáž žľabu sa oceňuje podľa konkrétnej skladby podlahy a napojenia.",
     "article": "/blog/upchaty-podlahovy-zlab-v-sprche-ako-vybrat-vhodny-typ",
-    "articleTitle": "Upchatý podlahový žľab v sprche: ako vybrať vhodný typ"
+    "articleTitle": "Upchatý podlahový žľab v sprche: ako vybrať vhodný typ",
+    "nearby": [
+      "lamac",
+      "devinska-nova-ves",
+      "stupava"
+    ],
+    "review": 1,
+    "example": "shower-enclosure",
+    "lead": "Plánujete bezbariérovú sprchu? Pred výberom žľabu preveríme priestor pod dlažbou a možnosť napojiť odtok so správnym spádom.",
+    "followUp": "Kedy objednať sklenenú zástenu na mieru?",
+    "explanation": "Konečné rozmery sa zvyčajne merajú po dokončení obkladu. Už pri príprave rozvodov však treba poznať polohu kotvenia zásteny."
   },
   {
     "zone": "V",
@@ -263,7 +393,17 @@ export const districts = [
     "question": "Čo zahŕňa montáž závesnej misy?",
     "answer": "Osadenie misy a montáž podomietkového modulu sú samostatné práce. Pri existujúcom ráme najprv overíme jeho stav a rozstup upevnenia.",
     "article": "/blog/instalater-petrzalka",
-    "articleTitle": "Inštalatér v Petržalke – opravy potrubia a výmena sifónu"
+    "articleTitle": "Inštalatér v Petržalke – opravy potrubia a výmena sifónu",
+    "nearby": [
+      "jarovce",
+      "rusovce",
+      "stare-mesto"
+    ],
+    "review": 6,
+    "example": "wc-installation-frame",
+    "lead": "Preteká WC, netesní ventil pri stúpačke alebo prerábate bytové jadro? Opravíme splachovanie, vymeníme ventily aj namontujeme závesné WC.",
+    "followUp": "Dá sa ponechať starý rám pri výmene misy?",
+    "explanation": "Ak je rám pevný a rozstup skrutiek aj poloha odtokového hrdla vyhovujú novej mise, výmena celého modulu nemusí byť potrebná."
   },
   {
     "zone": "V",
@@ -282,7 +422,17 @@ export const districts = [
     "question": "Kedy zavolať vodára pri výrobe linky?",
     "answer": "Ideálne po návrhu rozmiestnenia skriniek a pred dokončením prípojok. Druhý termín sa dá dohodnúť po osadení dosky a drezu.",
     "article": "/blog/presun-rozvodov-vody-v-kuchyni-postup-a-planovanie",
-    "articleTitle": "Presun rozvodov vody v kuchyni: postup a plánovanie"
+    "articleTitle": "Presun rozvodov vody v kuchyni: postup a plánovanie",
+    "nearby": [
+      "petrzalka",
+      "rusovce",
+      "cunovo"
+    ],
+    "review": 4,
+    "example": "installed-kitchen-faucet",
+    "lead": "Ak sa drez sťahuje na druhú stranu kuchyne, preveríme trasu odpadu ešte pred výrobou linky. Napojíme aj batériu a umývačku.",
+    "followUp": "Dá sa presunúť drez na ostrovček?",
+    "explanation": "Závisí to od výšky podlahy a vzdialenosti k odpadu. Návrh trasy treba overiť skôr, než sa uzavrie podlaha."
   },
   {
     "zone": "V",
@@ -301,7 +451,17 @@ export const districts = [
     "question": "Musím pri prasknutej hadici meniť batériu?",
     "answer": "Ak je závit na batérii v poriadku a voda uniká len cez poškodenú hadicu, spravidla stačí vymeniť hadicu.",
     "article": "/blog/instalacia-sprchovej-baterie-so-sprchou-postup-krok-za-krokom",
-    "articleTitle": "Ako namontovať sprchovú batériu krok za krokom"
+    "articleTitle": "Ako namontovať sprchovú batériu krok za krokom",
+    "nearby": [
+      "jarovce",
+      "cunovo",
+      "petrzalka"
+    ],
+    "review": 1,
+    "example": "bath-mixer-installation",
+    "lead": "Mení sa počas sprchovania teplota vody? Skontrolujeme batériu a prívody, aby ste nemuseli kupovať nový diel bez určenia príčiny.",
+    "followUp": "Pomôže termostatická batéria pri slabom prietoku?",
+    "explanation": "Nie vždy. Najprv treba porovnať prietok teplej a studenej vody s požiadavkami konkrétnej batérie."
   },
   {
     "zone": "V",
@@ -320,7 +480,17 @@ export const districts = [
     "question": "Zahŕňa diagnostika aj obnovu podlahy?",
     "answer": "Nie automaticky. Vopred si dohodnite rozsah lokalizácie, sprístupnenie poškodeného miesta, samotnú opravu a následnú obnovu povrchu.",
     "article": "/blog/oprava-prasknuteho-potrubia-v-podlahe-v-bratislave",
-    "articleTitle": "Oprava prasknutého potrubia v podlahe v Bratislave"
+    "articleTitle": "Oprava prasknutého potrubia v podlahe v Bratislave",
+    "nearby": [
+      "rusovce",
+      "jarovce",
+      "petrzalka"
+    ],
+    "review": 5,
+    "example": "emergency-water-leak-repair",
+    "lead": "Narástla spotreba vody bez zjavnej príčiny? Pri hľadaní úniku preveríme vnútorné rozvody aj vetvy vedúce k vonkajším odberom.",
+    "followUp": "Aké údaje z vodomera pomôžu?",
+    "explanation": "Pripravte dve fotografie stavu s časom odpočtu a poznačte, či v tom čase bežala závlaha, práčka alebo dopĺňanie bazéna."
   },
   {
     "zone": "Okolie",
@@ -339,7 +509,17 @@ export const districts = [
     "question": "Treba hneď kúpiť novú batériu?",
     "answer": "Ak voda uniká len v mieste pripojenia hadice, môže stačiť výmena tesnenia alebo hadice. S nákupom batérie počkajte, kým overíme príčinu.",
     "article": "/blog/instalacia-sprchovej-baterie-so-sprchou-postup-krok-za-krokom",
-    "articleTitle": "Ako namontovať sprchovú batériu krok za krokom"
+    "articleTitle": "Ako namontovať sprchovú batériu krok za krokom",
+    "nearby": [
+      "podunajske-biskupice",
+      "vrakuna",
+      "ruzinov"
+    ],
+    "review": 1,
+    "example": "shower-enclosure",
+    "lead": "Kvapká voda pri sprchovej hadici alebo tečie spod ovládača? Skontrolujeme spoje aj batériu a dohodneme, ktoré diely treba vymeniť.",
+    "followUp": "Čo odmerať pri nástennej batérii?",
+    "explanation": "Pomôže vzdialenosť medzi stredmi oboch prívodov. Ak sú skryté pod krytkami, pošlite fotografiu bez demontáže."
   },
   {
     "zone": "Okolie",
@@ -358,7 +538,17 @@ export const districts = [
     "question": "Prečo je skrinka mokrá, aj keď je sifón suchý?",
     "answer": "Voda môže stekať po prívodnej hadičke z batérie alebo z ventilu. Pri obhliadke skontrolujeme prívod vody aj odtok.",
     "article": "/blog/vodar-stupava",
-    "articleTitle": "Vodár v Stupave – opravy, montáž a ceny prác"
+    "articleTitle": "Vodár v Stupave – opravy, montáž a ceny prác",
+    "nearby": [
+      "zahorska-bystrica",
+      "devinska-nova-ves",
+      "lamac"
+    ],
+    "review": 5,
+    "example": "installed-basin-faucet",
+    "lead": "Mokrá skrinka pod umývadlom môže znamenať netesný sifón aj poškodenú hadičku. Preveríme oba spoje a podľa potreby vymeníme ventil alebo batériu.",
+    "followUp": "Čo ak voda vyteká pri napúšťaní umývadla po okraj?",
+    "explanation": "Ak sa objavuje len pri hladine pri prepade, pri kontrole sa zameriame aj na tesnenie prepadu a jeho spoj s odtokom."
   },
   {
     "zone": "Okolie",
@@ -377,6 +567,16 @@ export const districts = [
     "question": "Dá sa drez aj umývačka zapojiť pri jednej návšteve?",
     "answer": "Áno, ak je drez osadený, spotrebič na mieste a prípojky sú vhodné pre oba odtoky. Vopred overíme, či treba aj nový ventil alebo sifón s odbočkou.",
     "article": "/blog/vodar-pezinok",
-    "articleTitle": "Vodár v Pezinku – ako objednať opravu a zistiť cenu"
+    "articleTitle": "Vodár v Pezinku – ako objednať opravu a zistiť cenu",
+    "nearby": [
+      "raca",
+      "vajnory",
+      "nove-mesto"
+    ],
+    "review": 4,
+    "example": "pullout-kitchen-faucet",
+    "lead": "Dokončujete kuchyňu? Pripojíme drez, batériu a umývačku. Pred návštevou preveríme, či pod drezom ostáva dosť priestoru na sifón a hadice.",
+    "followUp": "Prečo záleží na polohe ventilu umývačky?",
+    "explanation": "Po zasunutí spotrebiča musí zostať dostupný. Ak by bol za umývačkou, preveríme možnosť umiestniť ho do vedľajšej skrinky."
   }
 ] as const;
