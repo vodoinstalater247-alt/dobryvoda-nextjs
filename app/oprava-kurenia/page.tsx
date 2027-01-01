@@ -8,14 +8,14 @@ import {
 import OpravaKureniaContent from "./oprava-kurenia-content";
 
 export const metadata: Metadata = {
-  title: "Oprava a výmena radiátorov Bratislava | Kúrenár | Dobrý Vodár",
+  title: "Oprava radiátorov v Bratislave | Dobrý Vodár",
   description:
     "Montáž, výmena a oprava radiátorov v Bratislave. Odvzdušnenie, oprava ventilov a kúrenárske práce. Rýchly výjazd. Volajte 0944 562 059.",
   keywords:
     "výmena radiátora, oprava kúrenia, tečúci radiátor, montáž radiátorov, kúrenár bratislava, odvzdušnenie radiátorov",
   alternates: { canonical: "https://dobryvodar.sk/oprava-kurenia" },
   openGraph: {
-    title: "Oprava a výmena radiátorov Bratislava | Kúrenár | Dobrý Vodár",
+    title: "Oprava radiátorov v Bratislave | Dobrý Vodár",
     description:
       "Montáž, výmena a oprava radiátorov v Bratislave. Odvzdušnenie, oprava ventilov a kúrenárske práce. Rýchly výjazd. Volajte 0944 562 059.",
     url: "https://dobryvodar.sk/oprava-kurenia",
