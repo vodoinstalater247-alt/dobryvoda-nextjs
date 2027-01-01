@@ -26,7 +26,10 @@ export const districts = [
     "example": "pipe-replacement",
     "lead": "Vlhne vám stena alebo sa objavila škvrna na strope? Pomôžeme nájsť miesto úniku, opraviť potrubie aj vymeniť netesný uzáver.",
     "followUp": "Čo ak je škvrna v obchode pod bytom?",
-    "explanation": "Ak je to možné, dohodnite prístup do oboch priestorov. Miesto, kde voda presakuje, môže byť ďaleko od poškodeného spoja."
+    "explanation": "Ak je to možné, dohodnite prístup do oboch priestorov. Miesto, kde voda presakuje, môže byť ďaleko od poškodeného spoja.",
+    "serviceHeading": "Oprava potrubia",
+    "serviceDetail": "V staršom dome v centre nemusí byť poškodený spoj priamo za mokrou omietkou. Inštalatér najskôr porovná trasu rozvodov s miestom, kde sa vlhkosť objavila. Pri spoločnej stúpačke pomôže aj informácia, či má rovnaký problém sused nad vami.",
+    "relatedService": "oprava-potrubia"
   },
   {
     "zone": "II",
@@ -55,7 +58,10 @@ export const districts = [
     "example": "pullout-kitchen-faucet",
     "lead": "Pri výmene kuchynskej batérie skontrolujeme aj prívodné hadičky a sifón. Ak meníte celý drez, dohodneme aj jeho pripojenie.",
     "followUp": "Zmestí sa pod drez výsuvná batéria?",
-    "explanation": "Závažie hadice potrebuje voľnú dráhu. Pri výbere počítajte s polohou sifónu, košov aj filtrov v skrinke."
+    "explanation": "Závažie hadice potrebuje voľnú dráhu. Pri výbere počítajte s polohou sifónu, košov aj filtrov v skrinke.",
+    "serviceHeading": "Výmena kuchynskej batérie",
+    "serviceDetail": "V kuchyni na Štrkovci či v Prievoze môže výmenu batérie skomplikovať tesný priestor medzi drezom a stenou. Inštalatér overí, či sa dá uvoľniť uchytenie zospodu a či sa páka novej batérie bude dať otvoriť naplno.",
+    "relatedService": "montaz-baterie"
   },
   {
     "zone": "II",
@@ -84,7 +90,10 @@ export const districts = [
     "example": "siphon-replacement-plastic",
     "lead": "Buble odtok alebo sa voda vracia do sprchy? Podľa rozsahu problému navrhneme čistenie sifónu, krtkovanie alebo kontrolu potrubia kamerou.",
     "followUp": "Čo ak má rovnaký problém aj sused?",
-    "explanation": "Dajte vedieť správcovi a uveďte poschodia, kde voda neodteká. Pri spoločnej vetve môže byť potrebný prístup k čistiacemu otvoru v dome."
+    "explanation": "Dajte vedieť správcovi a uveďte poschodia, kde voda neodteká. Pri spoločnej vetve môže byť potrebný prístup k čistiacemu otvoru v dome.",
+    "serviceHeading": "Krtkovanie a čistenie odpadu",
+    "serviceDetail": "Pri objednávke krtkovania vo Vrakuni uveďte, či sa voda vracia aj vtedy, keď v byte nikto nepúšťa vodu. Inštalatér podľa toho preverí, či začať pri sifóne, alebo hľadať prístup k spoločnému odpadovému potrubiu.",
+    "relatedService": "krtkovanie"
   },
   {
     "zone": "II",
@@ -113,7 +122,10 @@ export const districts = [
     "example": "concealed-pipes-rough-in",
     "lead": "Kvapká uzáver pri vodomere alebo nejde odstaviť prívod k práčke? Zistíme, ktorý ventil treba vymeniť a či bude nutná odstávka vody.",
     "followUp": "Treba odstaviť celý vchod?",
-    "explanation": "Záleží na polohe ventilu. Ak je pred ním funkčný bytový uzáver, často stačí odstaviť byt. Zásah na spoločnom prívode treba dohodnúť so správcom."
+    "explanation": "Záleží na polohe ventilu. Ak je pred ním funkčný bytový uzáver, často stačí odstaviť byt. Zásah na spoločnom prívode treba dohodnúť so správcom.",
+    "serviceHeading": "Výmena ventilov",
+    "serviceDetail": "Pri výmene starého uzáveru je dôležité, či zostane prístupný aj po osadení nábytku. Inštalatér preverí miesto na otočenie páky aj stav potrubia pri závite. Ak je v blízkosti vodomer, pri objednávke spomeňte aj polohu plomby.",
+    "relatedService": "vymena-ventilov"
   },
   {
     "zone": "III",
@@ -142,7 +154,10 @@ export const districts = [
     "example": "radiator-pipework",
     "lead": "Riešime netesné radiátorové ventily, výmenu hlavíc aj odvzdušnenie. Pri objednávke rozlíšime únik vody od problému s reguláciou tepla.",
     "followUp": "Prečo sa pýtate na typ vykurovania?",
-    "explanation": "Pri spoločnom okruhu môže výmena telesa ventilu vyžadovať dohodu so správcom. Samotná hlavica sa zvyčajne mení bez vypustenia vody."
+    "explanation": "Pri spoločnom okruhu môže výmena telesa ventilu vyžadovať dohodu so správcom. Samotná hlavica sa zvyčajne mení bez vypustenia vody.",
+    "serviceHeading": "Oprava a výmena radiátorov",
+    "serviceDetail": "Pri výmene radiátora na Kramároch alebo na Kolibe pomôže fotografia oboch prípojok a rozmer pôvodného telesa. Inštalatér porovná rozstup pripojenia a miesto pod parapetom. Ak tečie len ventil, preberieme s vami aj možnosť samostatnej opravy.",
+    "relatedService": "oprava-kurenia"
   },
   {
     "zone": "III",
@@ -171,7 +186,10 @@ export const districts = [
     "example": "concealed-pipes-rough-in",
     "lead": "Presúvate sprchu alebo umývadlo? Pred obkladaním naplánujeme prívody vody, trasu odpadu a napojenie novej sanity.",
     "followUp": "Kedy má byť známy model umývadla?",
-    "explanation": "Ideálne ešte pred prípravou vývodov. Podľa technického výkresu sa dá overiť výška odpadu aj priestor na sifón v nábytku."
+    "explanation": "Ideálne ešte pred prípravou vývodov. Podľa technického výkresu sa dá overiť výška odpadu aj priestor na sifón v nábytku.",
+    "serviceHeading": "Výmena rozvodov vody",
+    "serviceDetail": "Pri prestavbe kúpeľne v Krasňanoch sa oplatí zakresliť aj hĺbku novej predsteny. Inštalatér potom vie zohľadniť polohu batérie, napojenie práčky a priestor na servis ventilov. Pred zakrytím rozvodov si odfoťte ich trasu s mierkou.",
+    "relatedService": "vymena-rozvodov"
   },
   {
     "zone": "III",
@@ -200,7 +218,10 @@ export const districts = [
     "example": "bathroom-pipework",
     "lead": "Pri výmene potrubia v dome naplánujeme aj samostatné uzávery. Pri budúcej oprave tak môže zostať zvyšok domu zásobený vodou.",
     "followUp": "Dá sa oddeliť záhradný kohútik?",
-    "explanation": "Ak má vlastnú prívodnú vetvu, dá sa na nej navrhnúť dostupný uzáver. Pri spoločnej vetve najprv preveríme miesto rozdelenia."
+    "explanation": "Ak má vlastnú prívodnú vetvu, dá sa na nej navrhnúť dostupný uzáver. Pri spoločnej vetve najprv preveríme miesto rozdelenia.",
+    "serviceHeading": "Oprava potrubia v rodinnom dome",
+    "serviceDetail": "Ak sa vo Vajnoroch objavuje vlhkosť len pri používaní záhradného kohútika, pri objednávke opíšte, kadiaľ vedie vonkajšia vetva. Inštalatér preverí jej napojenie v dome aj prestup cez stenu. Pri staršej oprave pomôže fotografia pôvodného spoja.",
+    "relatedService": "oprava-potrubia"
   },
   {
     "zone": "IV",
@@ -229,7 +250,10 @@ export const districts = [
     "example": "wc-replacement",
     "lead": "Preteká voda do misy alebo nádržka nenapúšťa? Pri stojacom aj závesnom WC skontrolujeme napúšťací a vypúšťací mechanizmus.",
     "followUp": "Ako zistím model skrytej nádržky?",
-    "explanation": "Pomôže fotografia tlačidla spredu a doklad o kúpe. Ak značku nepoznáte, mechanizmus overíme na mieste cez servisný otvor."
+    "explanation": "Pomôže fotografia tlačidla spredu a doklad o kúpe. Ak značku nepoznáte, mechanizmus overíme na mieste cez servisný otvor.",
+    "serviceHeading": "Oprava WC a nádržky",
+    "serviceDetail": "V byte na Dlhých dieloch môže byť nádržka ukrytá za obkladom. Ak po spláchnutí počuť opakované dopĺňanie vody, inštalatér skontroluje tesnenie vypúšťacieho ventilu aj hladinu pri prepade. Typ mechanizmu rozhoduje o výbere náhradného dielu.",
+    "relatedService": "oprava-wc"
   },
   {
     "zone": "IV",
@@ -258,7 +282,10 @@ export const districts = [
     "example": "drain-camera-inspection",
     "lead": "Pri pomalom odtoku z drezu preveríme sifón aj potrubie za ním. Ak sa problém vracia, zistíme, kde má zmysel potrubie skontrolovať.",
     "followUp": "Prečo sa drez znovu upchá po vyčistení sifónu?",
-    "explanation": "Usadeniny môžu zostať ďalej vo vetve za stenou. Pri objednávke nám povedzte, ako dlho po poslednom čistení drez fungoval."
+    "explanation": "Usadeniny môžu zostať ďalej vo vetve za stenou. Pri objednávke nám povedzte, ako dlho po poslednom čistení drez fungoval.",
+    "serviceHeading": "Čistenie kuchynského odpadu",
+    "serviceDetail": "Ak voda odteká pomaly iba z drezu, inštalatér preverí sifón a pripojenie do steny. Pri opakovanom upchatí v bytovom dome v Dúbravke pomôže údaj, či sa problém začal po prerábke linky. Vtedy má zmysel skontrolovať aj sklon novej prípojky.",
+    "relatedService": "upchaty-odpad"
   },
   {
     "zone": "IV",
@@ -287,7 +314,10 @@ export const districts = [
     "example": "installed-basin-faucet",
     "lead": "Montujeme umývadlá, sifóny aj batérie. Pri novej skrinke overíme, či sa zásuvky otvoria aj po pripojení odpadu.",
     "followUp": "Kedy sa hodí priestorovo úsporný sifón?",
-    "explanation": "Ak bežný sifón zasahuje do zásuvky, môže pomôcť model vedený bližšie k stene. Rozhoduje aj výška odpadového otvoru."
+    "explanation": "Ak bežný sifón zasahuje do zásuvky, môže pomôcť model vedený bližšie k stene. Rozhoduje aj výška odpadového otvoru.",
+    "serviceHeading": "Montáž umývadla",
+    "serviceDetail": "Pri výmene umývadla v malej kúpeľni môže o výbere modelu rozhodnúť aj otváranie dverí. Inštalatér zohľadní hĺbku misy a polohu vývodov. Ak chcete zachovať pôvodný obklad, odfoťte aj staré upevňovacie body a ich rozstup.",
+    "relatedService": "montaz-umyvadla"
   },
   {
     "zone": "IV",
@@ -316,7 +346,10 @@ export const districts = [
     "example": "bathtub-installation",
     "lead": "Po kúpaní zostáva pri vani voda? Preveríme spoj vane s obkladom, prepad aj sifón a navrhneme opravu podľa miesta úniku.",
     "followUp": "Na čo slúžia revízne dvierka pri vani?",
-    "explanation": "Umožňujú skontrolovať sifón a prepad bez zásahu do obkladu. Pred návštevou stačí uvoľniť priestor pred nimi."
+    "explanation": "Umožňujú skontrolovať sifón a prepad bez zásahu do obkladu. Pred návštevou stačí uvoľniť priestor pred nimi.",
+    "serviceHeading": "Oprava odtoku vane",
+    "serviceDetail": "Ak sa škvrna na strope pod kúpeľňou objaví až pri vypustení plnej vane, opíšte nám aj rýchlosť odtekania. Inštalatér pri obhliadke preverí spoje sifónu a napojenie odpadu. Pri vani s bočným panelom pomôže údaj, či je panel odnímateľný.",
+    "relatedService": "vymena-sifonu"
   },
   {
     "zone": "IV",
@@ -345,7 +378,10 @@ export const districts = [
     "example": "siphon-replacement-metal",
     "lead": "Pripájame práčky a umývačky, meníme ventily a kontrolujeme napojenie odtokových hadíc. Pri dvoch spotrebičoch preveríme aj spoločný odpad.",
     "followUp": "Môžu práčka a umývačka používať jeden sifón?",
-    "explanation": "Áno, ak je sifón určený pre dva spotrebiče a odpad má dostatočnú kapacitu. Overíme aj požiadavky oboch výrobcov."
+    "explanation": "Áno, ak je sifón určený pre dva spotrebiče a odpad má dostatočnú kapacitu. Overíme aj požiadavky oboch výrobcov.",
+    "serviceHeading": "Zapojenie práčky a umývačky",
+    "serviceDetail": "Pri výmene spotrebiča v hotovej kuchyni premerajte aj hĺbku niky. Inštalatér preverí, či po zasunutí práčky zostane miesto na prívodnú hadicu s poistným ventilom a či sa odtoková hadica nezalomí za skrinkou.",
+    "relatedService": "zapojenie-spotrebicov"
   },
   {
     "zone": "IV",
@@ -374,7 +410,10 @@ export const districts = [
     "example": "shower-enclosure",
     "lead": "Plánujete bezbariérovú sprchu? Pred výberom žľabu preveríme priestor pod dlažbou a možnosť napojiť odtok so správnym spádom.",
     "followUp": "Kedy objednať sklenenú zástenu na mieru?",
-    "explanation": "Konečné rozmery sa zvyčajne merajú po dokončení obkladu. Už pri príprave rozvodov však treba poznať polohu kotvenia zásteny."
+    "explanation": "Konečné rozmery sa zvyčajne merajú po dokončení obkladu. Už pri príprave rozvodov však treba poznať polohu kotvenia zásteny.",
+    "serviceHeading": "Montáž sprchového kúta",
+    "serviceDetail": "Pri výmene vane za sprchu je rozhodujúca výška existujúceho odpadu. Inštalatér preverí, či sa pod vaničku zmestí sifón a či bude možné vybrať jeho čistiacu vložku zhora. Pri kúte vo výklenku treba zohľadniť aj hrúbku budúceho obkladu.",
+    "relatedService": "montaz-sprchy"
   },
   {
     "zone": "V",
@@ -403,7 +442,10 @@ export const districts = [
     "example": "wc-installation-frame",
     "lead": "Preteká WC, netesní ventil pri stúpačke alebo prerábate bytové jadro? Opravíme splachovanie, vymeníme ventily aj namontujeme závesné WC.",
     "followUp": "Dá sa ponechať starý rám pri výmene misy?",
-    "explanation": "Ak je rám pevný a rozstup skrutiek aj poloha odtokového hrdla vyhovujú novej mise, výmena celého modulu nemusí byť potrebná."
+    "explanation": "Ak je rám pevný a rozstup skrutiek aj poloha odtokového hrdla vyhovujú novej mise, výmena celého modulu nemusí byť potrebná.",
+    "serviceHeading": "Oprava WC a výmena splachovania",
+    "serviceDetail": "V panelákovom byte na Lúkach či v Hájoch je pri pretekaní WC užitočné rozlíšiť trvalý prúd vody od krátkeho dopĺňania nádržky každých pár minút. Inštalatér podľa typu nádržky preverí plavák, ventil a tesnenie. Ak je misa v poriadku, často ju možno ponechať.",
+    "relatedService": "oprava-wc"
   },
   {
     "zone": "V",
@@ -432,7 +474,10 @@ export const districts = [
     "example": "installed-kitchen-faucet",
     "lead": "Ak sa drez sťahuje na druhú stranu kuchyne, preveríme trasu odpadu ešte pred výrobou linky. Napojíme aj batériu a umývačku.",
     "followUp": "Dá sa presunúť drez na ostrovček?",
-    "explanation": "Závisí to od výšky podlahy a vzdialenosti k odpadu. Návrh trasy treba overiť skôr, než sa uzavrie podlaha."
+    "explanation": "Závisí to od výšky podlahy a vzdialenosti k odpadu. Návrh trasy treba overiť skôr, než sa uzavrie podlaha.",
+    "serviceHeading": "Montáž drezu a batérie",
+    "serviceDetail": "Pri novej linke v dome v Jarovciach môže miesto pod drezom zabrať výsuvný kôš. Inštalatér porovná šírku koša s umiestnením sifónu a odbočky pre umývačku. Pri dreze pod oknom si overte aj výšku batérie pri otvorenom krídle.",
+    "relatedService": "montaz-baterie"
   },
   {
     "zone": "V",
@@ -461,7 +506,10 @@ export const districts = [
     "example": "bath-mixer-installation",
     "lead": "Mení sa počas sprchovania teplota vody? Skontrolujeme batériu a prívody, aby ste nemuseli kupovať nový diel bez určenia príčiny.",
     "followUp": "Pomôže termostatická batéria pri slabom prietoku?",
-    "explanation": "Nie vždy. Najprv treba porovnať prietok teplej a studenej vody s požiadavkami konkrétnej batérie."
+    "explanation": "Nie vždy. Najprv treba porovnať prietok teplej a studenej vody s požiadavkami konkrétnej batérie.",
+    "serviceHeading": "Výmena sprchovej batérie",
+    "serviceDetail": "Ak sa voda v sprche ochladí pri otvorení kuchynského kohútika, spomeňte to pri objednávke. Inštalatér tak môže porovnať správanie batérie pri samostatnom odbere a pri odbere na dvoch miestach. Pomôže aj informácia o spôsobe ohrevu vody v dome.",
+    "relatedService": "montaz-baterie"
   },
   {
     "zone": "V",
@@ -490,7 +538,10 @@ export const districts = [
     "example": "emergency-water-leak-repair",
     "lead": "Narástla spotreba vody bez zjavnej príčiny? Pri hľadaní úniku preveríme vnútorné rozvody aj vetvy vedúce k vonkajším odberom.",
     "followUp": "Aké údaje z vodomera pomôžu?",
-    "explanation": "Pripravte dve fotografie stavu s časom odpočtu a poznačte, či v tom čase bežala závlaha, práčka alebo dopĺňanie bazéna."
+    "explanation": "Pripravte dve fotografie stavu s časom odpočtu a poznačte, či v tom čase bežala závlaha, práčka alebo dopĺňanie bazéna.",
+    "serviceHeading": "Hľadanie úniku vody",
+    "serviceDetail": "Pri dome v Čunove so závlahou pomôže porovnať zvýšenú spotrebu s časmi polievania. Inštalatér preverí dostupné rozdeľovače a možnosti samostatnej kontroly jednotlivých vetiev. Uveďte aj prípadné zmeny na prípojke po úprave dvora.",
+    "relatedService": "oprava-potrubia"
   },
   {
     "zone": "Okolie",
@@ -519,7 +570,10 @@ export const districts = [
     "example": "shower-enclosure",
     "lead": "Kvapká voda pri sprchovej hadici alebo tečie spod ovládača? Skontrolujeme spoje aj batériu a dohodneme, ktoré diely treba vymeniť.",
     "followUp": "Čo odmerať pri nástennej batérii?",
-    "explanation": "Pomôže vzdialenosť medzi stredmi oboch prívodov. Ak sú skryté pod krytkami, pošlite fotografiu bez demontáže."
+    "explanation": "Pomôže vzdialenosť medzi stredmi oboch prívodov. Ak sú skryté pod krytkami, pošlite fotografiu bez demontáže.",
+    "serviceHeading": "Oprava a výmena batérie",
+    "serviceDetail": "Pri plánovaní výjazdu do Šamorína nám napíšte, či ide o vaňovú batériu s prepínačom alebo samostatnú sprchu. Ak voda vyteká z oboch výstupov naraz, inštalatér preverí aj prepínač. Fotografia značky pomôže pri výbere náhradného dielu pred cestou.",
+    "relatedService": "montaz-baterie"
   },
   {
     "zone": "Okolie",
@@ -548,7 +602,10 @@ export const districts = [
     "example": "installed-basin-faucet",
     "lead": "Mokrá skrinka pod umývadlom môže znamenať netesný sifón aj poškodenú hadičku. Preveríme oba spoje a podľa potreby vymeníme ventil alebo batériu.",
     "followUp": "Čo ak voda vyteká pri napúšťaní umývadla po okraj?",
-    "explanation": "Ak sa objavuje len pri hladine pri prepade, pri kontrole sa zameriame aj na tesnenie prepadu a jeho spoj s odtokom."
+    "explanation": "Ak sa objavuje len pri hladine pri prepade, pri kontrole sa zameriame aj na tesnenie prepadu a jeho spoj s odtokom.",
+    "serviceHeading": "Výmena sifónu pod umývadlom",
+    "serviceDetail": "Pri objednávke do Stupavy uveďte, či je na sifón pripojená aj práčka. Ak sa voda objaví iba pri vypúšťaní práčky, inštalatér skontroluje aj odbočku a priechodnosť odpadu v stene. Pri výbere nového sifónu záleží aj na rozmere výpustu.",
+    "relatedService": "vymena-sifonu"
   },
   {
     "zone": "Okolie",
@@ -577,6 +634,9 @@ export const districts = [
     "example": "pullout-kitchen-faucet",
     "lead": "Dokončujete kuchyňu? Pripojíme drez, batériu a umývačku. Pred návštevou preveríme, či pod drezom ostáva dosť priestoru na sifón a hadice.",
     "followUp": "Prečo záleží na polohe ventilu umývačky?",
-    "explanation": "Po zasunutí spotrebiča musí zostať dostupný. Ak by bol za umývačkou, preveríme možnosť umiestniť ho do vedľajšej skrinky."
+    "explanation": "Po zasunutí spotrebiča musí zostať dostupný. Ak by bol za umývačkou, preveríme možnosť umiestniť ho do vedľajšej skrinky.",
+    "serviceHeading": "Pripojenie umývačky riadu",
+    "serviceDetail": "Pred výjazdom do Pezinka nám pošlite plán kuchyne s polohou spotrebiča voči drezu. Inštalatér posúdi, či hadice dosiahnu k prípojkám bez predĺženia. Ak ste mali pôvodne iba drez, treba overiť aj možnosť doplnenia samostatného prívodu vody pre umývačku.",
+    "relatedService": "zapojenie-spotrebicov"
   }
 ] as const;
