@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { useState } from "react";
 import Link from "next/link";
 import { Phone, CheckCircle, MapPin, Clock, Shield, Zap, Star, Wrench, ArrowRight, Droplets, Home, Building, Sparkles, Send, Loader2 } from "lucide-react";
@@ -97,7 +99,7 @@ export default function KanalizaciaContent() {
 
       {/* Hero Section */}
       <section className="pt-8 pb-16 md:pt-24 lg:pt-32 lg:pb-24 hero-gradient min-h-[90vh] flex items-center">
-        <div className="container mx-auto">
+        <div className="container mx-auto grid items-center gap-8 lg:grid-cols-[1.3fr_1fr]">
           <div className="max-w-4xl mx-auto text-center animate-fade-in">
             <span className="inline-block px-4 py-1.5 bg-accent text-accent-foreground rounded-full text-sm font-medium mb-6">
               <Wrench className="inline h-4 w-4 mr-2" />
@@ -141,6 +143,9 @@ export default function KanalizaciaContent() {
                 <span>Služby v Bratislave a okolí</span>
               </div>
             </div>
+          </div>
+          <div className="relative mx-auto aspect-[4/3] w-full max-w-xl overflow-hidden rounded-3xl shadow-lg lg:aspect-square">
+            <Image src="/images/kamera-odpad.webp" alt="Kontrola kanalizácie inšpekčnou kamerou" fill unoptimized priority className="object-cover" />
           </div>
         </div>
       </section>
