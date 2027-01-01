@@ -8,6 +8,17 @@ import { districts } from "@/lib/districts";
 
 const root = "/oblasti-posobenia";
 type District = (typeof districts)[number];
+const photoFocus: Partial<Record<District["slug"], string>> = {
+  "karlova-ves": "50% 18%",
+  "dubravka": "50% 75%",
+  "devinska-nova-ves": "35% 88%",
+  "cunovo": "50% 68%",
+  "stupava": "50% 30%",
+  "pezinok": "50% 80%",
+  "samorin": "50% 70%",
+  "vrakuna": "50% 75%",
+};
+
 const isTown = (d: District) => String(d.zone) === "Okolie";
 type Props = { params: Promise<{ district?: string[] }> };
 
@@ -196,7 +207,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = d ? "Vodár " + d.where + " – " + rates[d.services[0]][0].toLowerCase() + " od " + rates[d.services[0]][1] + (d.services[0] === "water" ? " €/bm" : " €") + " bez materiálu. Pozrite si ceny a možnosti opravy. Havarijná služba 24/7 na " + company.phoneDisplay + "." : "Vodár pre 17 mestských častí Bratislavy aj pre Šamorín, Stupavu a Pezinok. Pozrite si ceny opráv, možnosti montáže a kontakt na vodoinštalatérsku pohotovosť.";
   const url = company.website + pathFor(d);
   return { title, description, alternates: { canonical: url },
-    openGraph: { type: "website", title, description, url, locale: "sk_SK" } };
+    openGraph: { type: "website", title, description, url, locale: "sk_SK",
+      ...(d ? { images: [{ url: company.website + d.image, alt: d.imageAlt }] } : {}) } };
 }
 
 function Contact({ area }: { area?: District }) {
@@ -326,7 +338,7 @@ function Details({ d }: { d: District }) {
     </section>
     <section className="mt-10 grid overflow-hidden rounded-3xl bg-accent md:grid-cols-2">
       <figure className="relative min-h-64">
-        <Image fill sizes="(min-width:768px) 540px, 100vw" className="object-cover" src={"/images/portfolio/"+d.example+".webp"} alt="Ukážka vodoinštalatérskej práce z portfólia firmy Dobrý Vodár"/>
+        <Image fill sizes="(min-width:768px) 540px, 100vw" className="object-cover" style={{objectPosition: d.slug === "lamac" ? "50% 30%" : undefined}} src={d.example} alt={d.exampleAlt}/>
         <figcaption className="absolute bottom-4 left-4 rounded-lg bg-white px-3 py-2 text-sm font-semibold text-primary">Z nášho portfólia</figcaption>
       </figure>
       <div className="self-center p-6 md:p-10">
@@ -363,7 +375,7 @@ export default async function Areas({ params }: Props) {
             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold"><span className="flex items-center gap-2"><Clock3 size={16} className="text-primary"/>Pohotovosť 24/7</span><span className="flex items-center gap-2"><Check size={17} className="text-primary"/>Cena vopred</span></div>
           </div>
           <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-accent shadow-lg lg:aspect-[5/4]">
-            <Image priority fill sizes="(min-width:1024px) 490px, 95vw" src={d?"/images/portfolio/"+d.image+".webp":"/images/plumber-hero.jpg"} alt={d?"Ukážka z portfólia Dobrý Vodár – "+d.topic:"Vodoinštalatér Dobrý Vodár"} className="object-cover"/>
+            <Image priority fill sizes="(min-width:1024px) 490px, 95vw" style={{objectPosition: d ? photoFocus[d.slug] : undefined}} src={d?d.image:"/images/plumber-hero.jpg"} alt={d?d.imageAlt:"Vodoinštalatér Dobrý Vodár"} className="object-cover"/>
           </div>
         </div>
       </div>
