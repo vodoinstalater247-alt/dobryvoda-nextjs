@@ -1,3 +1,4 @@
+import { districts } from "@/lib/districts";
 import type { MetadataRoute } from "next";
 import { publishedArticles } from "@/lib/blog";
 
@@ -5,6 +6,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://dobryvodar.sk";
 
   const pages: MetadataRoute.Sitemap = [
+    { url: baseUrl + "/oblasti-posobenia" },
+    ...districts.map(({ slug }) => ({ url: baseUrl + "/oblasti-posobenia/" + slug })),
     { url: baseUrl, lastModified: new Date(), changeFrequency: "weekly", priority: 1.0 },
     { url: `${baseUrl}/ochrana-osobnych-udajov`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${baseUrl}/cennik`, changeFrequency: "monthly", priority: 0.8 },
