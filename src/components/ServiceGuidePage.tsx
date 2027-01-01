@@ -60,7 +60,6 @@ export default async function Service(props: Props) {
         </div>
         <div className={g.illustration ? "relative aspect-square w-full self-center" : "relative min-h-60 lg:min-h-80"}>
           <Image unoptimized src={image} alt={g.alt} fill priority className="object-cover"/>
-          {g.illustration && <span className="absolute bottom-3 right-3 rounded bg-black/70 px-2 py-1 text-xs text-white">Ilustračný obrázok</span>}
         </div>
       </header>
       <div className="mt-9 grid items-start gap-8 lg:grid-cols-[1.42fr_1fr]">
