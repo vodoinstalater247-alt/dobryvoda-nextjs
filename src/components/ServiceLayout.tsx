@@ -73,7 +73,7 @@ const ServiceLayout = ({ translationKey, image, faqs: customFaqs }: ServiceLayou
   const { t } = useLanguage();
   const related = relatedServices[translationKey] ?? [];
   const portfolio = portfolioWorks.filter((work) =>
-    (portfolioServicePaths[translationKey] ?? []).includes(work.href)
+    work.image !== image && (portfolioServicePaths[translationKey] ?? []).includes(work.href)
   );
   const defaultFaqs = [1, 2, 3].map((index) => ({
     question: t(`service.faq.${index}.question`),
