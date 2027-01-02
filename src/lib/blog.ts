@@ -45,16 +45,13 @@ export async function publishedArticlesPage(page: number, pageSize = BLOG_PAGE_S
   const from = (safePage - 1) * pageSize;
   const to = from + pageSize - 1;
   const db = publicSupabase();
-  const { count, error: countError } = await db.from("blog_articles")
-    .select("id", { count: "exact", head: true })
-    .eq("status", "published").not("published_at", "is", null)
-    .lte("published_at", now);
-  if (countError) throw countError;
-  if (from >= (count ?? 0)) return { articles: [], total: count ?? 0 };
-  const { data, error } = await db.from("blog_articles")
-    .select(fields)
+  // Ask for the page and its exact total in one snapshot, including scheduled posts only when due.
+  const { data, count, error } = await db.from("blog_articles")
+    .select(fields, { count: "exact" })
     .eq("status", "published").not("published_at", "is", null)
     .lte("published_at", now).order("published_at", { ascending: false }).order("id", { ascending: false }).range(from, to);
+  // PostgREST reports an out-of-range offset as 416. Preserve the blog's 404 for nonexistent pages.
+  if (error?.code === "PGRST103" && from > 0) return { articles: [], total: 0 };
   if (error) throw error;
   return { articles: ((data ?? []) as BlogArticle[]).map(articleForDisplay), total: count ?? 0 };
 }
