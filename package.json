@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint app src",
+    "test": "tsx --test src/lib/*.test.ts src/contexts/*.test.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
@@ -64,14 +65,20 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@next/eslint-plugin-next": "^15.5.14",
     "@tailwindcss/typography": "^0.5.16",
     "@types/node": "^22.16.5",
     "@types/react": "^18.3.23",
     "@types/react-dom": "^18.3.7",
     "@types/sanitize-html": "2.16.0",
+    "@typescript-eslint/parser": "^8.79.0",
     "autoprefixer": "^10.4.21",
+    "baseline-browser-mapping": "^2.11.47",
+    "caniuse-lite": "^1.0.30001835",
+    "eslint": "^9.39.5",
     "postcss": "^8.5.6",
     "tailwindcss": "^3.4.17",
+    "tsx": "^4.23.18",
     "typescript": "^5.8.3"
   }
 }
