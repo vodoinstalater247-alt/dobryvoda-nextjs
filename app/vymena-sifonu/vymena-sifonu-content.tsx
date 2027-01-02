@@ -187,7 +187,7 @@ export default function VymenaSifonuContent() {
             </div>
           </div>
           <div className="relative mx-auto aspect-[4/3] w-full max-w-xl overflow-hidden rounded-3xl shadow-lg lg:aspect-square">
-            <Image src="/images/portfolio/siphon-replacement-metal.webp" alt="Kovový sifón pod umývadlom" fill unoptimized priority className="object-cover" />
+            <Image src="/images/portfolio/siphon-replacement-metal.webp" alt="Kovový sifón pod umývadlom" fill sizes="(max-width: 639px) 94vw, (max-width: 1023px) 576px, (max-width: 1200px) 46vw, 576px" priority fetchPriority="high" className="object-cover" />
           </div>
         </div>
       </section>
