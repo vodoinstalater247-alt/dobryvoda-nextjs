@@ -36,10 +36,13 @@ function headingId(value: string, index: number) {
 function formatArticleHtml(content: string) {
   // AutoSEO adds an internal "Obsah" list. The page has its own accessible navigation,
   // so displaying both only repeats the same links.
-  const withoutDuplicateContents = content.replace(
+  const withoutDuplicateContents = content
+    .replace(
     /<h2[^>]*>\s*(?:obsah|contents)\s*<\/h2>\s*<ul[^>]*>[\s\S]*?<\/ul>/i,
     "",
-  );
+    )
+    // Older imports also contain an unlabelled list of obsolete fragment links.
+    .replace(/<ul\b[^>]*>\s*(?:<li\b[^>]*>\s*<a\b[^>]*href=["']#[^"']+["'][^>]*>[^<]+<\/a>\s*<\/li>\s*){3,}<\/ul>/gi, "");
   const headings: ArticleHeading[] = [];
 
   const html = withoutDuplicateContents.replace(
@@ -47,7 +50,10 @@ function formatArticleHtml(content: string) {
     (_match, level: string, value: string) => {
       const text = plainText(value);
       const headingLevel = Number(level) as 2 | 3;
-      const id = headingId(text, headings.length);
+      const base = headingId(text, headings.length);
+      let id = base;
+      let suffix = 2;
+      while (headings.some(item => item.id === id)) id = base + "-" + suffix++;
       headings.push({ id, text, level: headingLevel });
       return `<h${level} id="${id}">${value}</h${level}>`;
     },
@@ -82,6 +88,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const article = await publishedArticle((await params).slug);
   if (!article) return {};
 
+  const image = new URL(article.cover_image_url || BLOG_FALLBACK_IMAGES[article.id % BLOG_FALLBACK_IMAGES.length], "https://dobryvodar.sk").href;
   const title = article.seo_title || article.title;
   const intro = plainText((article.excerpt?.trim() || article.content_html).replace(/<[^>]+>/g, " "))
     .replace(/\s+/g, " ").replace(/\s+([.,!?])/g, "$1").trim();
@@ -92,7 +99,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: `https://dobryvodar.sk/blog/${article.slug}` },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
     openGraph: {
+      images: [{ url: image, alt: article.title }],
       type: "article",
       title,
       description,
@@ -117,6 +126,7 @@ export default async function ArticlePage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: article.title,
+    image: new URL(image, url).href,
     datePublished: publishedAt,
     mainEntityOfPage: url,
     author: { "@type": "Organization", name: "Dobrý Vodár" },
@@ -197,7 +207,7 @@ export default async function ArticlePage({ params }: Props) {
               </div>
             </aside>
           )}
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
         </div>
       </article>
     </BlogSiteShell>
