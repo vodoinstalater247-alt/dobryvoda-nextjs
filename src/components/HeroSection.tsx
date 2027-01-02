@@ -69,7 +69,7 @@ const HeroSection = () => {
                   height={480}
                   sizes="(max-width: 1023px) 100vw, 50vw"
                   className="w-full h-auto object-cover"
-                  priority
+                  priority fetchPriority="high"
                 />
               </div>
             </div>

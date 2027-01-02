@@ -122,7 +122,7 @@ const ServiceLayout = ({ translationKey, image, faqs: customFaqs }: ServiceLayou
                   width={640}
                   height={400}
                   className="w-full h-[400px] object-cover hover:scale-105 transition-transform duration-700"
-                  priority
+                  sizes="(max-width: 1023px) 94vw, 50vw" priority fetchPriority="high"
                 />
               </div>
             </div>

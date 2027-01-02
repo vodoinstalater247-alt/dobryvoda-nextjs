@@ -376,7 +376,7 @@ export default async function Areas({ params }: Props) {
             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold"><span className="flex items-center gap-2"><Clock3 size={16} className="text-primary"/>Pohotovosť 24/7</span><span className="flex items-center gap-2"><Check size={17} className="text-primary"/>Cena vopred</span></div>
           </div>
           <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-accent shadow-lg lg:aspect-[5/4]">
-            <Image priority fill sizes="(min-width:1024px) 490px, 95vw" style={{objectPosition: d ? photoFocus[d.slug] : undefined}} src={d?d.image:"/images/plumber-hero.jpg"} alt={d?d.imageAlt:"Vodoinštalatér Dobrý Vodár"} className="object-cover"/>
+            <Image priority fetchPriority="high" fill sizes="(min-width:1024px) 490px, 95vw" style={{objectPosition: d ? photoFocus[d.slug] : undefined}} src={d?d.image:"/images/plumber-hero.jpg"} alt={d?d.imageAlt:"Vodoinštalatér Dobrý Vodár"} className="object-cover"/>
           </div>
         </div>
       </div>
