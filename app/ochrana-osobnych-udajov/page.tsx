@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://dobryvodar.sk/ochrana-osobnych-udajov" },
   title: "Ochrana osobných údajov | Dobrý vodár",
   description: "Informácie o spracúvaní osobných údajov a používaní cookies na stránke Dobrý vodár.",
 };
