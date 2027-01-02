@@ -36,7 +36,7 @@ export default function FocusedServicePage({ eyebrow, title, lead, image, imageA
               <Button size="lg" variant="outline" asChild><a href="#postup">Ako prebieha služba</a></Button>
             </div>
           </div>
-          <div className="overflow-hidden rounded-2xl shadow-xl"><Image src={image} alt={imageAlt} width={1200} height={800} priority className="h-[320px] w-full object-cover md:h-[430px]" /></div>
+          <div className="overflow-hidden rounded-2xl shadow-xl"><Image src={image} alt={imageAlt} width={1200} height={800} sizes="(max-width: 1023px) 94vw, 50vw" priority fetchPriority="high" className="h-[320px] w-full object-cover md:h-[430px]" /></div>
         </div>
       </section>
       <article id="postup" className="container mx-auto max-w-4xl px-4 py-16 md:py-24">

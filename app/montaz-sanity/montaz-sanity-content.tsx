@@ -190,7 +190,7 @@ export default function MontazSanityContent() {
             </div>
           </div>
           <div className="relative mx-auto aspect-[4/3] w-full max-w-xl overflow-hidden rounded-3xl shadow-lg lg:aspect-square">
-            <Image src="/images/sanita.webp" alt="Montáž závesnej sanity v kúpeľni" fill unoptimized priority className="object-cover" />
+            <Image src="/images/sanita.webp" alt="Montáž závesnej sanity v kúpeľni" fill sizes="(max-width: 639px) 94vw, (max-width: 1023px) 576px, (max-width: 1200px) 46vw, 576px" priority fetchPriority="high" className="object-cover" />
           </div>
         </div>
       </section>
