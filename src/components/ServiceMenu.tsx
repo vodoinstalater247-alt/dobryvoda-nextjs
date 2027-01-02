@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { categories } from "@/lib/service-directory";
@@ -30,8 +31,8 @@ export default function ServiceMenu({ en, mobile = false }: { en: boolean; mobil
     <div hidden={!open} className={mobile ? "mt-2 rounded-xl bg-accent/40 p-4" : "absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-auto border-y bg-card shadow-xl"}>
       <div className={mobile ? "" : "container mx-auto py-7"}>
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b pb-4">
-          <a className="flex items-center gap-2 font-bold text-primary hover:underline" href="/sluzby">{en ? "All services" : "Všetky služby"} <ArrowRight size={17}/></a>
-          <a href="/oblasti-posobenia" className="text-sm font-semibold hover:underline">{en ? "Service areas" : "Oblasti pôsobenia"}</a>
+          <Link prefetch={false} className="flex items-center gap-2 font-bold text-primary hover:underline" href="/sluzby">{en ? "All services" : "Všetky služby"} <ArrowRight size={17}/></Link>
+          <Link prefetch={false} href="/oblasti-posobenia" className="text-sm font-semibold hover:underline">{en ? "Service areas" : "Oblasti pôsobenia"}</Link>
         </div>
         <div className={mobile ? "space-y-5" : "grid grid-cols-4 gap-7"}>
           {categories.map(group => <div key={group.title}>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Phone, MessageCircle } from "lucide-react";
 
 const FloatingPhoneButton = () => {
@@ -13,13 +14,13 @@ const FloatingPhoneButton = () => {
             <Phone className="w-5 h-5" />
             Zavolať
           </a>
-          <a
-            href="#kontakt"
+          <Link prefetch={false}
+            href="/#kontakt"
             className="flex-1 flex items-center justify-center gap-2 bg-secondary text-foreground font-semibold py-3 rounded-xl border border-border transition-colors hover:bg-secondary/80"
           >
             <MessageCircle className="w-5 h-5" />
             Napíšte nám
-          </a>
+          </Link>
         </div>
       </div>
 

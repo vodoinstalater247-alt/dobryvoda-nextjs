@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ServiceFinder from "@/components/ServiceFinder";
 import type { Metadata } from "next";
 import { Phone } from "lucide-react";
@@ -20,7 +21,7 @@ export default function Services() {
     })}}/>
     <div className="container mx-auto -mt-12 pb-16 md:-mt-3">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
-        <div><a href="/oblasti-posobenia" className="text-sm font-semibold text-primary hover:underline">Bratislava a okolie</a>
+        <div><Link prefetch={false} href="/oblasti-posobenia" className="text-sm font-semibold text-primary hover:underline">Bratislava a okolie</Link>
         <h1 className="mt-2 text-4xl font-bold tracking-tight md:text-5xl">Naše služby</h1>
         <p className="mt-3 text-muted-foreground">Vyberte si, s čím potrebujete pomôcť. Ceny prác nájdete v <a className="font-semibold text-primary underline" href="/cennik">cenníku</a>.</p></div>
         <a className="flex items-center gap-2 rounded-xl bg-primary px-5 py-3 font-semibold text-white" href={"tel:"+company.phone}><Phone size={18}/>{company.phoneDisplay}</a>
