@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { directory } from "./service-directory";
 import { portfolioWorks } from "./portfolio-gallery";
 
 test("portfolio gallery contains the selected optimized client photos", () => {
-  assert.equal(portfolioWorks.length, 21);
+  assert.equal(portfolioWorks.length, 23);
 
   const ids = portfolioWorks.map((work) => work.id);
   const images = portfolioWorks.map((work) => work.image);
@@ -19,18 +20,7 @@ test("portfolio gallery contains the selected optimized client photos", () => {
 });
 
 test("portfolio photos only link to relevant existing service pages", () => {
-  const allowedServicePaths = new Set([
-    "/montaz-baterie",
-    "/montaz-sprchy",
-    "/oprava-kurenia",
-    "/vymena-rozvodov",
-    "/oprava-potrubia",
-    "/oprava-wc",
-    "/filtre-na-vodu",
-    "/montaz-sanity",
-    "/montaz-bojleru",
-    "/upchaty-odpad",
-  ]);
+  const allowedServicePaths = new Set(directory.map(service => service.href));
 
   for (const work of portfolioWorks) {
     assert.ok(allowedServicePaths.has(work.href));
