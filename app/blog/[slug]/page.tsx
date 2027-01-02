@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
+import detailSizes from "./detail-sizes.json";
 import Link from "next/link";
 import { districts } from "@/lib/districts";
 import { CalendarDays, Clock3 } from "lucide-react";
@@ -33,10 +34,30 @@ function headingId(value: string, index: number) {
   return normalized ? `section-${normalized}` : `section-${index + 1}`;
 }
 
+// Enhance only the archived local graphics. Keep the original file as a fallback.
+function responsiveDetails(content: string) {
+  const dimensions: Record<string, number[]> = detailSizes;
+  return content.replace(
+    /<img\s+src="(\/images\/detail-dv-\d{3}\.webp)"(\s+alt="[^"]*")?\s*\/?>/g,
+    (original, src: string, alt: string | undefined) => {
+      if (!dimensions[src]) return original;
+      const [width, height] = dimensions[src];
+      const sizes = "(max-width: 1023px) 94vw, (max-width: 1200px) 68vw, 852px";
+      const { props } = getImageProps({ src, alt: "", width, height, sizes });
+      if (!props.srcSet) return original;
+      const candidates = props.srcSet.split(", ")
+        .filter(item => Number(item.split(" ")[1].slice(0, -1)) <= width)
+        .join(", ").replace(/&/g, "&amp;");
+      if (!candidates) return original;
+      return `<img src="${src}"${alt || ' alt=""'} width="${width}" height="${height}" loading="lazy" decoding="async" sizes="${sizes}" srcset="${candidates}" />`;
+    },
+  );
+}
+
 function formatArticleHtml(content: string) {
   // AutoSEO adds an internal "Obsah" list. The page has its own accessible navigation,
   // so displaying both only repeats the same links.
-  const withoutDuplicateContents = content
+  const withoutDuplicateContents = responsiveDetails(content)
     .replace(
     /<h2[^>]*>\s*(?:obsah|contents)\s*<\/h2>\s*<ul[^>]*>[\s\S]*?<\/ul>/i,
     "",
@@ -167,6 +188,7 @@ export default async function ArticlePage({ params }: Props) {
               alt={article.title}
               fill
               priority
+              fetchPriority="high"
               className="object-cover"
               sizes="(max-width: 1023px) 100vw, 1120px"
             />
