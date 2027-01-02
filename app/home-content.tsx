@@ -13,7 +13,7 @@ import FloatingPhoneButton from "@/components/FloatingPhoneButton";
 
 export default function HomeContent() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen overflow-x-clip">
       <Navbar />
       <HeroSection />
       <StatsSection />
