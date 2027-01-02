@@ -191,7 +191,7 @@ export default function OpravaKureniaContent() {
             </div>
           </div>
           <div className="relative mx-auto aspect-[4/3] w-full max-w-xl overflow-hidden rounded-3xl shadow-lg lg:aspect-square">
-            <Image src="/images/radiator-okno.webp" alt="Panelový radiátor pod oknom" fill unoptimized priority className="object-cover" />
+            <Image src="/images/radiator-okno.webp" alt="Panelový radiátor pod oknom" fill sizes="(max-width: 639px) 94vw, (max-width: 1023px) 576px, (max-width: 1200px) 46vw, 576px" priority fetchPriority="high" className="object-cover" />
           </div>
         </div>
       </section>
