@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowRight, BookOpen, Check, ChevronRight, Clock3, MapPin, MessageCircle, Phone, Wrench } from "lucide-react";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -364,7 +365,7 @@ export default async function Areas({ params }: Props) {
     <section className="hero-gradient -mt-20 border-b md:-mt-8">
       <div className="mx-auto max-w-6xl px-5 pb-10 pt-5 md:pb-14">
         <nav aria-label="Navigácia" className="mb-7 flex flex-wrap items-center gap-2 text-sm text-primary">
-          <a href="/">Domov</a><ChevronRight size={14}/>{d?<><a href={root}>Oblasti pôsobenia</a><ChevronRight size={14}/><span>{d.name}</span></>:<span>Oblasti pôsobenia</span>}
+          <Link prefetch={false} href="/">Domov</Link><ChevronRight size={14}/>{d?<><a href={root}>Oblasti pôsobenia</a><ChevronRight size={14}/><span>{d.name}</span></>:<span>Oblasti pôsobenia</span>}
         </nav>
         <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_1fr]">
           <div>

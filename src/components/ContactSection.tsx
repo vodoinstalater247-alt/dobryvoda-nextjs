@@ -47,8 +47,8 @@ const ContactSection = () => {
       }
     } catch (error) {
       toast({
-        title: "Error",
-        description: "Failed to send message. Please try again.",
+        title: "Správu sa nepodarilo odoslať",
+        description: "Skúste to znova alebo nám zavolajte na 0944 562 059.",
         variant: "destructive",
       });
     } finally {
@@ -67,7 +67,7 @@ const ContactSection = () => {
       icon: Clock,
       label: t("contact.info.regular"),
       value: "PON-PIA 7:00 - 17:00",
-      href: "#",
+      href: undefined,
     },
     {
       icon: MessageCircle,
@@ -79,12 +79,12 @@ const ContactSection = () => {
       icon: MapPin,
       label: t("contact.info.area"),
       value: t("contact.info.area.value"),
-      href: "#",
+      href: undefined,
     },
   ];
 
   return (
-    <section id="kontakt" className="py-20 lg:py-28 bg-background">
+    <section id="kontakt" className="scroll-mt-20 py-20 lg:py-28 bg-background">
       <div className="container mx-auto">
         {/* Header */}
         <div
@@ -116,6 +116,7 @@ const ContactSection = () => {
               <div>
                 <Input
                   placeholder={t("contact.form.name")}
+                  name="name"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   required
@@ -128,6 +129,7 @@ const ContactSection = () => {
                 <Input
                   type="email"
                   placeholder={t("contact.form.email")}
+                  name="email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   required
@@ -138,6 +140,7 @@ const ContactSection = () => {
                 <Input
                   type="tel"
                   placeholder={t("contact.form.phone")}
+                  name="phone"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   className="h-12"
@@ -145,7 +148,8 @@ const ContactSection = () => {
               </div>
               <Textarea
                 placeholder={t("contact.form.message")}
-                value={formData.message}
+                name="message"
+                  value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                 required
                 rows={4}

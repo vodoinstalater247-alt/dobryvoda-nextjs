@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -46,7 +47,7 @@ export default async function Service(props: Props) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
     <article className="container mx-auto -mt-12 max-w-6xl pb-16 md:-mt-3">
       <nav aria-label="Navigácia" className="mb-5 flex flex-wrap gap-2 text-sm text-muted-foreground">
-        <a href="/" className="hover:underline">Domov</a> / <a href="/sluzby" className="hover:underline">Služby</a> / {g.label}
+        <Link prefetch={false} href="/" className="hover:underline">Domov</Link> / <Link prefetch={false} href="/sluzby" className="hover:underline">Služby</Link> / {g.label}
       </nav>
       <header className="grid overflow-hidden rounded-3xl bg-[#103956] text-white lg:grid-cols-[1.42fr_1fr]">
         <div className="self-center p-6 md:p-10">
@@ -81,7 +82,7 @@ export default async function Service(props: Props) {
         <h2 className="text-xl font-bold">Kam k vám môžeme prísť?</h2>
         <div className="my-5 flex flex-wrap gap-3">
           {g.areas.map(slug=><a key={slug} className="inline-flex items-center gap-2 rounded-xl border bg-card px-3 py-2 font-semibold text-primary hover:underline" href={"/oblasti-posobenia/"+slug}><MapPin size={16}/>{districts.find(d=>d.slug===slug)?.name}</a>)}
-          <a href="/oblasti-posobenia" className="self-center font-semibold text-primary hover:underline">Všetky lokality →</a>
+          <Link prefetch={false} href="/oblasti-posobenia" className="self-center font-semibold text-primary hover:underline">Všetky lokality →</Link>
         </div>
         <a href={g.blog} className="flex items-center gap-2 border-t pt-4 font-medium hover:underline"><BookOpen size={18}/>{g.article}</a>
         <a href={parent.href} className="mt-3 flex items-center gap-2 font-medium hover:underline"><ArrowRight size={18}/>{parent.name}</a>
